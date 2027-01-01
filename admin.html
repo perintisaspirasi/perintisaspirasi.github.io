@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | Perintis Aspirasi</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --nav-h: 64px;
+      --sidebar-w: 248px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Auth Gate */
+    .auth-shell {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #dbeafe 0%, transparent 45%), var(--bg);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-row img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.25; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .lang-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-2); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    .btn-sm { padding: 7px 10px; font-size: 13px; border-radius: 8px; }
+    .btn-icon { width: 34px; height: 34px; padding: 0; }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* App Layout */
+    .app-shell {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      grid-template-rows: var(--nav-h) 1fr;
+      grid-template-areas:
+        "sidebar topbar"
+        "sidebar main";
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 16px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .topbar {
+      grid-area: topbar;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      height: var(--nav-h);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    .main {
+      grid-area: main;
+      padding: 22px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1; }
+    .search-wrap { position: relative; min-width: 220px; flex: 1; max-width: 360px; }
+    .search-wrap i {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      width: 16px;
+      height: 16px;
+    }
+    .search-wrap input { padding-left: 36px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: #f8fafc; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .badge-active { background: var(--success-soft); color: var(--success); }
+    .badge-inactive { background: var(--danger-soft); color: var(--danger); }
+
+    .actions-cell { display: flex; align-items: center; gap: 6px; }
+
+    .empty-state {
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty-state i { width: 32px; height: 32px; margin-bottom: 10px; opacity: 0.7; }
+
+    /* Mobile Nav */
+    .mobile-only { display: none; }
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 30;
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .bottom-nav button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .bottom-nav button.active { background: var(--primary-soft); color: var(--primary); }
+
+    /* Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-span-2 { grid-column: span 2; }
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 60;
+      background: var(--text);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .toast.error { background: var(--danger); }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: var(--nav-h) 1fr;
+        grid-template-areas:
+          "topbar"
+          "main";
+      }
+      .sidebar { display: none; }
+      .mobile-only { display: inline-flex; }
+      .bottom-nav { display: grid; }
+      .main { padding: 14px 14px 86px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-span-2 { grid-column: span 1; }
+      .toast { bottom: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Admin Password Gate -->
+  <section id="authView" class="auth-shell" aria-label="Admin Authentication">
+    <div class="auth-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:14px;">
+        <div class="brand-row" style="margin-bottom:0;">
+          <img src="icon.png" alt="Center Icon" />
+          <div>
+            <div class="brand-title" data-i18n="centerName">Perintis Aspirasi</div>
+            <div class="brand-sub" data-i18n="adminPortal">Front Desk Admin</div>
+          </div>
+        </div>
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+      <form id="authForm">
+        <div class="field">
+          <label for="adminPassInput" data-i18n="passwordLabel">Admin Password</label>
+          <input id="adminPassInput" class="input tabular" type="password" inputmode="numeric" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          <i data-lucide="shield-check" style="width:16px;height:16px;"></i>
+          <span data-i18n="unlockBtn">Unlock Admin</span>
+        </button>
+        <div id="authError" class="error-text" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Admin Portal -->
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <img src="icon.png" alt="Center Icon" />
+        <div>
+          <div class="brand-title" data-i18n="centerName">Perintis Aspirasi</div>
+          <div class="brand-sub" data-i18n="adminPortal">Front Desk Admin</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary">
+        <button type="button" class="nav-item active" data-tab="students">
+          <i data-lucide="graduation-cap" style="width:18px;height:18px;"></i>
+          <span data-i18n="navStudents">Students</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="teachers">
+          <i data-lucide="users" style="width:18px;height:18px;"></i>
+          <span data-i18n="navTeachers">Teachers</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span><span class="status-dot"></span>Firestore</span>
+        <button type="button" id="lockBtn" class="btn btn-secondary btn-sm">
+          <i data-lucide="lock" style="width:14px;height:14px;"></i>
+          <span data-i18n="lockBtn">Lock</span>
+        </button>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="icon.png" alt="Icon" class="mobile-only" style="width:30px;height:30px;border-radius:8px;object-fit:cover;border:1px solid var(--border);" />
+        <h1 id="pageTitle" class="topbar-title" data-i18n="navStudents">Students</h1>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="mobileLockBtn" class="btn btn-secondary btn-icon mobile-only" aria-label="Lock">
+          <i data-lucide="lock" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="stats-grid" aria-label="Summary">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label" data-i18n="statStudents">Total Students</div>
+            <div id="studentCount" class="stat-value tabular">0</div>
+          </div>
+          <div class="stat-icon"><i data-lucide="graduation-cap" style="width:20px;height:20px;"></i></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label" data-i18n="statTeachers">Total Teachers</div>
+            <div id="teacherCount" class="stat-value tabular">0</div>
+          </div>
+          <div class="stat-icon"><i data-lucide="users" style="width:20px;height:20px;"></i></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label" data-i18n="statActive">Active Records</div>
+            <div id="activeCount" class="stat-value tabular">0</div>
+          </div>
+          <div class="stat-icon"><i data-lucide="check-circle-2" style="width:20px;height:20px;"></i></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <div class="search-wrap">
+              <i data-lucide="search"></i>
+              <input id="searchInput" class="input" type="search" />
+            </div>
+            <select id="statusFilter" class="select" style="width:auto;min-width:140px;">
+              <option value="all" data-i18n="filterAll">All Status</option>
+              <option value="active" data-i18n="statusActive">Active</option>
+              <option value="inactive" data-i18n="statusInactive">Inactive</option>
+            </select>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">
+              <i data-lucide="download" style="width:15px;height:15px;"></i>
+              <span data-i18n="exportCsv">Export CSV</span>
+            </button>
+            <button type="button" id="addBtn" class="btn btn-primary btn-sm">
+              <i data-lucide="user-plus" style="width:15px;height:15px;"></i>
+              <span id="addBtnLabel" data-i18n="addStudent">Register Student</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty-state hidden">
+          <i data-lucide="inbox"></i>
+          <div data-i18n="emptyRecords">No records found.</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button type="button" class="nav-item active" data-tab="students">
+        <i data-lucide="graduation-cap" style="width:17px;height:17px;"></i>
+        <span data-i18n="navStudents">Students</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="teachers">
+        <i data-lucide="users" style="width:17px;height:17px;"></i>
+        <span data-i18n="navTeachers">Teachers</span>
+      </nav>
+    </nav>
+  </div>
+
+  <!-- Create / Edit Modal -->
+  <div id="formModal" class="backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="formModalTitle">Register</h3>
+        <button type="button" id="closeFormModal" class="btn btn-secondary btn-icon" aria-label="Close">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+      <form id="recordForm">
+        <div class="modal-body">
+          <div class="form-grid" id="formFields"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="cancelFormBtn" class="btn btn-secondary" data-i18n="cancel">Cancel</button>
+          <button type="submit" id="saveFormBtn" class="btn btn-primary" data-i18n="save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="deleteModal" class="backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 id="deleteModalTitle" data-i18n="confirmDeleteTitle">Confirm Deletion</h3>
+        <button type="button" id="closeDeleteModal" class="btn btn-secondary btn-icon" aria-label="Close">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteDesc" style="margin:0;color:var(--muted);line-height:1.5;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-secondary" data-i18n="cancel">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger" data-i18n="delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkfEdLDlHW7DvGxLpbDY7Us2nb3j7oTjQ",
+      authDomain: "perintisaspirasi.firebaseapp.com",
+      projectId: "perintisaspirasi",
+      storageBucket: "perintisaspirasi.firebasestorage.app",
+      messagingSenderId: "293094185092",
+      appId: "1:293094185092:web:ac2b5712db54480c3ccad1",
+      measurementId: "G-9ZSWKEZJVT"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const ADMIN_PASS = "0919";
+    const AUTH_KEY = "pa_admin_unlocked_v1";
+    const LANG_KEY = "pa_admin_lang_v1";
+
+    const I18N = {
+      zh: {
+        docTitle: "柜台管理端 | Perintis Aspirasi",
+        centerName: "Perintis Aspirasi",
+        adminPortal: "柜台管理端口",
+        passwordLabel: "管理员密码",
+        unlockBtn: "解锁管理端",
+        invalidPass: "密码错误，请重试。",
+        navStudents: "学生管理",
+        navTeachers: "老师管理",
+        lockBtn: "锁定",
+        statStudents: "学生总数",
+        statTeachers: "老师总数",
+        statActive: "在籍/在职数",
+        searchPlaceholder: "搜索姓名、编号、电话或邮箱...",
+        filterAll: "全部状态",
+        statusActive: "启用",
+        statusInactive: "停用",
+        exportCsv: "导出 CSV",
+        addStudent: "注册学生",
+        addTeacher: "注册老师",
+        editStudent: "修改学生资料",
+        editTeacher: "修改老师资料",
+        emptyRecords: "暂无符合条件的记录。",
+        cancel: "取消",
+        save: "保存",
+        delete: "删除",
+        confirmDeleteTitle: "确认删除",
+        confirmDeleteDesc: "确定要删除「{name}」吗？此操作无法撤销。",
+        colCode: "编号",
+        colName: "姓名",
+        colLevelOrSubject: "年级/班型",
+        colSubjects: "任教科目",
+        colPhone: "联系电话",
+        colParent: "家长/监护人",
+        colEmail: "邮箱",
+        colStatus: "状态",
+        colActions: "操作",
+        fCode: "编号",
+        fName: "姓名",
+        fLevel: "年级 / 班型",
+        fParent: "家长姓名",
+        fSubjects: "任教科目",
+        fPhone: "联系电话",
+        fEmail: "电子邮箱",
+        fStatus: "状态",
+        fNotes: "备注",
+        savedOk: "已保存至 Firestore",
+        deletedOk: "已删除记录",
+        fsError: "Firestore 操作失败，请检查网络安全规则或网络。"
+      },
+      ms: {
+        docTitle: "Portal Admin | Perintis Aspirasi",
+        centerName: "Perintis Aspirasi",
+        adminPortal: "Portal Pengurusan Kaunter",
+        passwordLabel: "Kata Laluan Admin",
+        unlockBtn: "Buka Portal Admin",
+        invalidPass: "Kata laluan tidak sah. Sila cuba lagi.",
+        navStudents: "Pelajar",
+        navTeachers: "Guru",
+        lockBtn: "Kunci",
+        statStudents: "Jumlah Pelajar",
+        statTeachers: "Jumlah Guru",
+        statActive: "Rekod Aktif",
+        searchPlaceholder: "Cari nama, ID, telefon atau e-mel...",
+        filterAll: "Semua Status",
+        statusActive: "Aktif",
+        statusInactive: "Tidak Aktif",
+        exportCsv: "Eksport CSV",
+        addStudent: "Daftar Pelajar",
+        addTeacher: "Daftar Guru",
+        editStudent: "Kemaskini Pelajar",
+        editTeacher: "Kemaskini Guru",
+        emptyRecords: "Tiada rekod ditemui.",
+        cancel: "Batal",
+        save: "Simpan",
+        delete: "Padam",
+        confirmDeleteTitle: "Sahkan Pemadaman",
+        confirmDeleteDesc: "Padam \"{name}\"? Tindakan ini tidak boleh diundur.",
+        colCode: "ID",
+        colName: "Nama",
+        colLevelOrSubject: "Tingkatan / Kelas",
+        colSubjects: "Subjek",
+        colPhone: "Telefon",
+        colParent: "Penjaga",
+        colEmail: "E-mel",
+        colStatus: "Status",
+        colActions: "Tindakan",
+        fCode: "ID / Kod",
+        fName: "Nama Penuh",
+        fLevel: "Tingkatan / Kelas",
+        fParent: "Nama Penjaga",
+        fSubjects: "Subjek Diajar",
+        fPhone: "No. Telefon",
+        fEmail: "E-mel",
+        fStatus: "Status",
+        fNotes: "Catatan",
+        savedOk: "Disimpan ke Firestore",
+        deletedOk: "Rekod dipadamkan",
+        fsError: "Ralat Firestore. Semak peraturan keselamatan atau sambungan."
+      },
+      en: {
+        docTitle: "Admin Portal | Perintis Aspirasi",
+        centerName: "Perintis Aspirasi",
+        adminPortal: "Front Desk Admin",
+        passwordLabel: "Admin Password",
+        unlockBtn: "Unlock Admin",
+        invalidPass: "Incorrect password. Please try again.",
+        navStudents: "Students",
+        navTeachers: "Teachers",
+        lockBtn: "Lock",
+        statStudents: "Total Students",
+        statTeachers: "Total Teachers",
+        statActive: "Active Records",
+        searchPlaceholder: "Search name, ID, phone, or email...",
+        filterAll: "All Status",
+        statusActive: "Active",
+        statusInactive: "Inactive",
+        exportCsv: "Export CSV",
+        addStudent: "Register Student",
+        addTeacher: "Register Teacher",
+        editStudent: "Edit Student",
+        editTeacher: "Edit Teacher",
+        emptyRecords: "No records found.",
+        cancel: "Cancel",
+        save: "Save",
+        delete: "Delete",
+        confirmDeleteTitle: "Confirm Deletion",
+        confirmDeleteDesc: "Delete \"{name}\"? This action cannot be undone.",
+        colCode: "ID",
+        colName: "Name",
+        colLevelOrSubject: "Level / Class",
+        colSubjects: "Subjects",
+        colPhone: "Phone",
+        colParent: "Guardian",
+        colEmail: "Email",
+        colStatus: "Status",
+        colActions: "Actions",
+        fCode: "ID / Code",
+        fName: "Full Name",
+        fLevel: "Level / Class",
+        fParent: "Guardian Name",
+        fSubjects: "Subjects Taught",
+        fPhone: "Phone Number",
+        fEmail: "Email",
+        fStatus: "Status",
+        fNotes: "Notes",
+        savedOk: "Saved to Firestore",
+        deletedOk: "Record deleted",
+        fsError: "Firestore error. Check security rules or network."
+      }
+    };
+
+    function detectDeviceLang() {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved && I18N[saved]) return saved;
+      const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+      for (const raw of candidates) {
+        const tag = String(raw).toLowerCase();
+        if (tag.startsWith("zh")) return "zh";
+        if (tag.startsWith("ms") || tag.startsWith("bm") || tag.startsWith("my")) return "ms";
+      }
+      return "en";
+    }
+
+    const state = {
+      lang: detectDeviceLang(),
+      tab: "students",
+      students: [],
+      teachers: [],
+      search: "",
+      status: "all",
+      editingId: null,
+      deleteTarget: null,
+      unsubs: []
+    };
+
+    const t = (key) => I18N[state.lang]?.[key] ?? I18N.en[key] ?? key;
+
+    function showToast(message, isError = false) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.toggle("error", isError);
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function applyLanguage(lang) {
+      state.lang = I18N[lang] ? lang : "en";
+      localStorage.setItem(LANG_KEY, state.lang);
+      document.documentElement.lang = state.lang === "zh" ? "zh-CN" : state.lang === "ms" ? "ms-MY" : "en";
+      document.title = t("docTitle");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key === "addStudent" || key === "addTeacher") return;
+        el.textContent = t(key);
+      });
+
+      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
+      });
+
+      renderTabMeta();
+      renderStats();
+      renderTable();
+      lucide.createIcons();
+    }
+
+    function renderTabMeta() {
+      const isStudents = state.tab === "students";
+      document.getElementById("pageTitle").textContent = isStudents ? t("navStudents") : t("navTeachers");
+      document.getElementById("addBtnLabel").textContent = isStudents ? t("addStudent") : t("addTeacher");
+
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
+      });
+    }
+
+    function renderStats() {
+      document.getElementById("studentCount").textContent = String(state.students.length);
+      document.getElementById("teacherCount").textContent = String(state.teachers.length);
+      const activeStudents = state.students.filter((x) => (x.status || "active") === "active").length;
+      const activeTeachers = state.teachers.filter((x) => (x.status || "active") === "active").length;
+      document.getElementById("activeCount").textContent = String(activeStudents + activeTeachers);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFilteredRows() {
+      const list = state.tab === "students" ? state.students : state.teachers;
+      const q = state.search.trim().toLowerCase();
+      return list.filter((item) => {
+        const st = item.status || "active";
+        if (state.status !== "all" && st !== state.status) return false;
+        if (!q) return true;
+        const hay = [
+          item.code, item.name, item.level, item.subjects,
+          item.phone, item.guardian, item.email, item.notes
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderTable() {
+      const isStudents = state.tab === "students";
+      const thead = document.getElementById("tableHead");
+      const tbody = document.getElementById("tableBody");
+      const empty = document.getElementById("emptyState");
+
+      thead.innerHTML = `
+        <tr>
+          <th>${escapeHtml(t("colCode"))}</th>
+          <th>${escapeHtml(t("colName"))}</th>
+          <th>${escapeHtml(isStudents ? t("colLevelOrSubject") : t("colSubjects"))}</th>
+          <th>${escapeHtml(isStudents ? t("colParent") : t("colEmail"))}</th>
+          <th>${escapeHtml(t("colPhone"))}</th>
+          <th>${escapeHtml(t("colStatus"))}</th>
+          <th>${escapeHtml(t("colActions"))}</th>
+        </tr>
+      `;
+
+      const rows = getFilteredRows();
+      if (!rows.length) {
+        tbody.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      tbody.innerHTML = rows.map((item) => {
+        const st = item.status || "active";
+        const badgeClass = st === "active" ? "badge-active" : "badge-inactive";
+        const badgeText = st === "active" ? t("statusActive") : t("statusInactive");
+        const fourthCol = isStudents ? (item.guardian || "-") : (item.email || "-");
+        const thirdCol = isStudents ? (item.level || "-") : (item.subjects || "-");
+
+        return `
+          <tr>
+            <td class="tabular">${escapeHtml(item.code || "-")}</td>
+            <td><strong>${escapeHtml(item.name || "-")}</strong></td>
+            <td>${escapeHtml(thirdCol)}</td>
+            <td>${escapeHtml(fourthCol)}</td>
+            <td class="tabular">${escapeHtml(item.phone || "-")}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span></td>
+            <td>
+              <div class="actions-cell">
+                <button type="button" class="btn btn-secondary btn-icon" data-action="edit" data-id="${escapeHtml(item.id)}" aria-label="Edit">
+                  <i data-lucide="pencil" style="width:15px;height:15px;"></i>
+                </button>
+                <button type="button" class="btn btn-danger btn-icon" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="Delete">
+                  <i data-lucide="trash-2" style="width:15px;height:15px;"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    function openFormModal(record = null) {
+      const isStudents = state.tab === "students";
+      state.editingId = record ? record.id : null;
+      document.getElementById("formModalTitle").textContent = record
+        ? (isStudents ? t("editStudent") : t("editTeacher"))
+        : (isStudents ? t("addStudent") : t("addTeacher"));
+
+      const container = document.getElementById("formFields");
+      container.innerHTML = `
+        <div class="field">
+          <label for="f_code">${escapeHtml(t("fCode"))}</label>
+          <input id="f_code" name="code" class="input" required value="${escapeHtml(record?.code || "")}" placeholder="${isStudents ? "STU-001" : "TCH-001"}" />
+        </div>
+        <div class="field">
+          <label for="f_status">${escapeHtml(t("fStatus"))}</label>
+          <select id="f_status" name="status" class="select">
+            <option value="active" ${(record?.status || "active") === "active" ? "selected" : ""}>${escapeHtml(t("statusActive"))}</option>
+            <option value="inactive" ${record?.status === "inactive" ? "selected" : ""}>${escapeHtml(t("statusInactive"))}</option>
+          </select>
+        </div>
+        <div class="field form-span-2">
+          <label for="f_name">${escapeHtml(t("fName"))}</label>
+          <input id="f_name" name="name" class="input" required value="${escapeHtml(record?.name || "")}" />
+        </div>
+        ${isStudents ? `
+          <div class="field">
+            <label for="f_level">${escapeHtml(t("fLevel"))}</label>
+            <input id="f_level" name="level" class="input" value="${escapeHtml(record?.level || "")}" placeholder="Form 5 / SPM" />
+          </div>
+          <div class="field">
+            <label for="f_parent">${escapeHtml(t("fParent"))}</label>
+            <input id="f_parent" name="guardian" class="input" value="${escapeHtml(record?.guardian || "")}" />
+          </div>
+        ` : `
+          <div class="field">
+            <label for="f_subjects">${escapeHtml(t("fSubjects"))}</label>
+            <input id="f_subjects" name="subjects" class="input" value="${escapeHtml(record?.subjects || "")}" placeholder="Add Maths, Physics" />
+          </div>
+          <div class="field">
+            <label for="f_email">${escapeHtml(t("fEmail"))}</label>
+            <input id="f_email" name="email" type="email" class="input" value="${escapeHtml(record?.email || "")}" />
+          </div>
+        `}
+        <div class="field">
+          <label for="f_phone">${escapeHtml(t("fPhone"))}</label>
+          <input id="f_phone" name="phone" class="input" value="${escapeHtml(record?.phone || "")}" placeholder="012-345 6789" />
+        </div>
+        ${isStudents ? `
+          <div class="field">
+            <label for="f_email">${escapeHtml(t("fEmail"))}</label>
+            <input id="f_email" name="email" type="email" class="input" value="${escapeHtml(record?.email || "")}" />
+          </div>
+        ` : `
+          <div class="field"></div>
+        `}
+        <div class="field form-span-2">
+          <label for="f_notes">${escapeHtml(t("fNotes"))}</label>
+          <textarea id="f_notes" name="notes" rows="2" class="textarea">${escapeHtml(record?.notes || "")}</textarea>
+        </div>
+      `;
+
+      document.getElementById("formModal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeFormModal() {
+      document.getElementById("formModal").classList.add("hidden");
+      state.editingId = null;
+    }
+
+    function openDeleteModal(record) {
+      state.deleteTarget = record;
+      document.getElementById("deleteDesc").textContent =
+        t("confirmDeleteDesc").replace("{name}", record.name || record.code || "");
+      document.getElementById("deleteModal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeDeleteModal() {
+      document.getElementById("deleteModal").classList.add("hidden");
+      state.deleteTarget = null;
+    }
+
+    function subscribeFirestore() {
+      state.unsubs.forEach((u) => u());
+      state.unsubs = [];
+
+      const mapSnap = (snap) => snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => String(a.code || a.name || "").localeCompare(String(b.code || b.name || "")));
+
+      state.unsubs.push(
+        onSnapshot(collection(db, "students"), (snap) => {
+          state.students = mapSnap(snap);
+          renderStats();
+          if (state.tab === "students") renderTable();
+        }, () => showToast(t("fsError"), true))
+      );
+
+      state.unsubs.push(
+        onSnapshot(collection(db, "teachers"), (snap) => {
+          state.teachers = mapSnap(snap);
+          renderStats();
+          if (state.tab === "teachers") renderTable();
+        }, () => showToast(t("fsError"), true))
+      );
+    }
+
+    function enterApp() {
+      sessionStorage.setItem(AUTH_KEY, "1");
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      subscribeFirestore();
+      applyLanguage(state.lang);
+    }
+
+    function lockApp() {
+      sessionStorage.removeItem(AUTH_KEY);
+      state.unsubs.forEach((u) => u());
+      state.unsubs = [];
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("authView").classList.remove("hidden");
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("authError").textContent = "";
+    }
+
+    // Events
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val === ADMIN_PASS) {
+        enterApp();
+      } else {
+        document.getElementById("authError").textContent = t("invalidPass");
+      }
+    });
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        renderTabMeta();
+        renderTable();
+      });
+    });
+
+    document.getElementById("lockBtn").addEventListener("click", lockApp);
+    document.getElementById("mobileLockBtn").addEventListener("click", lockApp);
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById("statusFilter").addEventListener("change", (e) => {
+      state.status = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById("addBtn").addEventListener("click", () => openFormModal(null));
+
+    document.getElementById("tableBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const list = state.tab === "students" ? state.students : state.teachers;
+      const record = list.find((x) => x.id === btn.dataset.id);
+      if (!record) return;
+      if (btn.dataset.action === "edit") openFormModal(record);
+      if (btn.dataset.action === "delete") openDeleteModal(record);
+    });
+
+    document.getElementById("recordForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+      payload.updatedAt = serverTimestamp();
+
+      try {
+        if (state.editingId) {
+          await updateDoc(doc(db, state.tab, state.editingId), payload);
+        } else {
+          payload.createdAt = serverTimestamp();
+          await addDoc(collection(db, state.tab), payload);
+        }
+        closeFormModal();
+        showToast(t("savedOk"));
+      } catch {
+        showToast(t("fsError"), true);
+      }
+    });
+
+    document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+      if (!state.deleteTarget) return;
+      try {
+        await deleteDoc(doc(db, state.tab, state.deleteTarget.id));
+        closeDeleteModal();
+        showToast(t("deletedOk"));
+      } catch {
+        showToast(t("fsError"), true);
+      }
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = getFilteredRows();
+      const headers = state.tab === "students"
+        ? ["id", "code", "name", "level", "guardian", "phone", "email", "status", "notes"]
+        : ["id", "code", "name", "subjects", "email", "phone", "status", "notes"];
+      const csv = [
+        headers.join(","),
+        ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${state.tab}-export.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("closeFormModal").addEventListener("click", closeFormModal);
+    document.getElementById("cancelFormBtn").addEventListener("click", closeFormModal);
+    document.getElementById("closeDeleteModal").addEventListener("click", closeDeleteModal);
+    document.getElementById("cancelDeleteBtn").addEventListener("click", closeDeleteModal);
+
+    // Init
+    applyLanguage(state.lang);
+    if (sessionStorage.getItem(AUTH_KEY) === "1") {
+      enterApp();
+    }
+  </script>
+</body>
+</html>
