@@ -169,7 +169,7 @@
       gap: 7px;
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 10px 13px;
+      padding: 10px 14px;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
@@ -470,30 +470,33 @@
     }
     .bottom-nav-btn.active { background: var(--primary-soft); color: var(--primary); }
 
-    /* Modal */
+    /* Modal (Fixed ERR_MODAL_FOOTER_CLIP) */
     .backdrop {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.45);
-      display: grid;
-      place-items: center;
-      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
       z-index: 50;
+      overflow: hidden;
     }
     .modal {
       width: 100%;
       max-width: 560px;
+      max-height: min(90dvh, 760px);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       box-shadow: var(--shadow);
       overflow: hidden;
-      max-height: 92dvh;
       display: flex;
       flex-direction: column;
     }
     .modal-head {
-      padding: 15px 18px;
+      flex: 0 0 auto;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -501,7 +504,20 @@
       gap: 10px;
     }
     .modal-head h3 { margin: 0; font-size: 16px; }
-    .modal-body { padding: 16px 18px; overflow-y: auto; }
+    .modal-form {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 16px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -518,7 +534,9 @@
       cursor: pointer;
     }
     .modal-foot {
-      padding: 13px 18px;
+      flex: 0 0 auto;
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+      background: var(--surface);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
@@ -562,6 +580,8 @@
       .main { padding: 12px 12px 86px; }
       .form-grid { grid-template-columns: minmax(0, 1fr); }
       .form-span-2 { grid-column: span 1; }
+      .backdrop { padding: 10px; }
+      .modal { max-height: 88dvh; border-radius: 16px; }
       .toast { bottom: 76px; left: 12px; right: 12px; text-align: center; }
     }
   </style>
@@ -733,7 +753,7 @@
           <i data-lucide="x" style="width:16px;height:16px;"></i>
         </button>
       </div>
-      <form id="recordForm">
+      <form id="recordForm" class="modal-form">
         <div class="modal-body">
           <div class="form-grid" id="formFields"></div>
         </div>
@@ -754,7 +774,7 @@
           <i data-lucide="x" style="width:16px;height:16px;"></i>
         </button>
       </div>
-      <form id="credForm">
+      <form id="credForm" class="modal-form">
         <div class="modal-body">
           <div class="field">
             <label for="credUsername" data-i18n="fUsername">Login Account</label>
@@ -1149,7 +1169,7 @@
         const thirdCol = isStudents
           ? [item.school, item.level].filter(Boolean).join(" · ") || "-"
           : (item.subjects || "-");
-        const account = item.loginUsername || item.code || "-";
+        const account = item.loginUsername || item.email || item.code || "-";
 
         return `
           <tr>
@@ -1246,13 +1266,13 @@
         ` : ``}
         <div class="field">
           <label for="f_username">${escapeHtml(t("fUsername"))}</label>
-          <input id="f_username" name="loginUsername" class="input" value="${escapeHtml(record?.loginUsername || "")}" placeholder="Auto: Code" />
+          <input id="f_username" name="loginUsername" class="input" value="${escapeHtml(record?.loginUsername || "")}" placeholder="Auto: Email / Code" />
         </div>
         <div class="field">
           <label for="f_initpass">${escapeHtml(t("fInitialPass"))}</label>
           <input id="f_initpass" name="initialPassword" class="input tabular" value="${escapeHtml(record?.initialPassword || "123456")}" />
         </div>
-        <div class="field form-span-2">
+        <div class="field form-span-2" style="margin-bottom:0;">
           <label for="f_notes">${escapeHtml(t("fNotes"))}</label>
           <textarea id="f_notes" name="notes" rows="2" class="textarea">${escapeHtml(record?.notes || "")}</textarea>
         </div>
@@ -1270,7 +1290,7 @@
     function openCredModal(record) {
       state.credTarget = record;
       document.getElementById("credModalTitle").textContent = `${t("credTitle")} · ${record.name || record.code}`;
-      document.getElementById("credUsername").value = record.loginUsername || record.code || "";
+      document.getElementById("credUsername").value = record.loginUsername || record.email || record.code || "";
       document.getElementById("credInitialPass").value = record.initialPassword || "123456";
       document.getElementById("credActivePass").value = record.activePassword || record.initialPassword || "123456";
       document.getElementById("credMustChange").checked = record.mustChangePassword !== false;
@@ -1391,7 +1411,7 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       const payload = Object.fromEntries(fd.entries());
-      payload.loginUsername = (payload.loginUsername || payload.code || "").trim();
+      payload.loginUsername = (payload.loginUsername || payload.email || payload.code || "").trim();
       payload.initialPassword = (payload.initialPassword || "123456").trim();
       payload.updatedAt = serverTimestamp();
 
