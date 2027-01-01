@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky Wheel | Teacher</title>
+  <link rel="icon" type="image/png" href="../icon.png" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: clip; background: linear-gradient(180deg, #eff6ff 0%, #fefce8 100%); color: #0f172a; font-family: system-ui, sans-serif; min-height: 100dvh; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 16px 16px 40px; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 2px solid #dbeafe; border-radius: 16px; padding: 12px 14px; margin-bottom: 16px; }
+    .stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+    .wheel-card { position: relative; background: #fff; border: 2px solid #dbeafe; border-radius: 24px; padding: 20px; display: grid; place-items: center; }
+    .pointer { width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 30px solid #ef4444; position: relative; z-index: 2; margin-bottom: -10px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
+    canvas { width: 100%; max-width: 380px; height: auto; aspect-ratio: 1; }
+    .winner-banner { margin-top: 14px; font-size: 22px; font-weight: 800; color: #1d4ed8; min-height: 32px; text-align: center; }
+    .side-card { background: #fff; border: 2px solid #dbeafe; border-radius: 20px; padding: 14px; }
+    .btn { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-spin { background: #f59e0b; color: #fff; font-size: 16px; padding: 12px 22px; }
+    .btn-primary { background: #1d4ed8; color: #fff; }
+    .btn-ghost { background: #f1f5f9; color: #0f172a; }
+    .roster-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 10px; background: #f8fafc; margin-bottom: 6px; font-size: 14px; }
+    @media (max-width: 800px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <a href="../teacher.html" class="btn btn-ghost" style="text-decoration:none;"><i data-lucide="arrow-left" style="width:16px;"></i>Dashboard</a>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <select id="levelSelect" style="padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;"></select>
+        <select id="modeSelect" style="padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;">
+          <option value="remove">抽到后移除 (Remove)</option>
+          <option value="keep">抽到保留 (Keep)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="wheel-card">
+        <div class="pointer"></div>
+        <canvas id="wheelCanvas" width="420" height="420"></canvas>
+        <div id="winnerText" class="winner-banner">✨ Ready! ✨</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+          <button id="spinBtn" class="btn btn-spin"><i data-lucide="sparkles"></i>Spin / 再来一次</button>
+          <button id="reloadBtn" class="btn btn-ghost"><i data-lucide="rotate-ccw" style="width:16px;"></i>重置名单</button>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div style="font-weight:700;margin-bottom:8px;">名单 (Roster)</div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <input id="addNameInput" placeholder="添加名字..." style="flex:1;min-width:0;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;" />
+          <button id="addNameBtn" class="btn btn-primary" style="padding:8px 12px;">+</button>
+        </div>
+        <div id="rosterList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const db = getFirestore(initializeApp({
+      apiKey: "AIzaSyCkfEdLDlHW7DvGxLpbDY7Us2nb3j7oTjQ",
+      authDomain: "perintisaspirasi.firebaseapp.com",
+      projectId: "perintisaspirasi",
+      storageBucket: "perintisaspirasi.firebasestorage.app",
+      messagingSenderId: "293094185092",
+      appId: "1:293094185092:web:ac2b5712db54480c3ccad1",
+      measurementId: "G-9ZSWKEZJVT"
+    }));
+
+    const COLORS = ["#ff6b6b","#ffa94d","#ffd43b","#69db7c","#38d9a9","#4dabf7","#9775fa","#f783ac"];
+    let allStudents = [];
+    let pool = [];
+    let angle = 0;
+    let spinning = false;
+    let lastWinnerIndex = -1;
+
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawWheel() {
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!pool.length) {
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        return;
+      }
+      const step = (Math.PI * 2) / pool.length;
+      pool.forEach((name, i) => {
+        const start = angle + i * step;
+        const end = start + step;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.fillStyle = COLORS[i % COLORS.length];
+        ctx.fill();
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + step / 2);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "700 15px system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(String(name).slice(0, 14), r - 16, 5);
+        ctx.restore();
+      });
+      ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    }
+
+    function renderRoster() {
+      const el = document.getElementById("rosterList");
+      el.innerHTML = pool.map((name, idx) => `
+        <div class="roster-item">
+          <span>🎈 ${name}</span>
+          <button class="btn btn-ghost" style="padding:4px 8px;" data-del="${idx}">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function loadLevelPool() {
+      const lvl = document.getElementById("levelSelect").value;
+      pool = allStudents.filter(s => (s.level || "") === lvl).map(s => s.name || s.code);
+      lastWinnerIndex = -1;
+      drawWheel();
+      renderRoster();
+    }
+
+    async function init() {
+      const snap = await getDocs(collection(db, "students"));
+      allStudents = snap.docs.map(d => d.data());
+      const levels = [...new Set(allStudents.map(s => s.level).filter(Boolean))].sort();
+      const sel = document.getElementById("levelSelect");
+      sel.innerHTML = levels.map(l => `<option value="${l}">${l}</option>`).join("");
+      loadLevelPool();
+      lucide.createIcons();
+    }
+
+    document.getElementById("levelSelect").addEventListener("change", loadLevelPool);
+    document.getElementById("reloadBtn").addEventListener("click", loadLevelPool);
+
+    document.getElementById("addNameBtn").addEventListener("click", () => {
+      const inp = document.getElementById("addNameInput");
+      const v = inp.value.trim();
+      if (!v) return;
+      pool.push(v);
+      inp.value = "";
+      drawWheel();
+      renderRoster();
+    });
+
+    document.getElementById("rosterList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del]");
+      if (!btn) return;
+      pool.splice(Number(btn.dataset.del), 1);
+      drawWheel();
+      renderRoster();
+    });
+
+    document.getElementById("spinBtn").addEventListener("click", () => {
+      if (spinning || !pool.length) return;
+      spinning = true;
+      const startAngle = angle;
+      const extraTurns = (5 + Math.random() * 4) * Math.PI * 2;
+      const targetAngle = startAngle + extraTurns;
+      const duration = 3600;
+      const t0 = performance.now();
+
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const ease = 1 - Math.pow(1 - p, 3.2); // linear-feel smooth deceleration
+        angle = startAngle + (targetAngle - startAngle) * ease;
+        drawWheel();
+        if (p < 1) return requestAnimationFrame(frame);
+
+        spinning = false;
+        const step = (Math.PI * 2) / pool.length;
+        const pointerAngle = (Math.PI * 1.5 - (angle % (Math.PI * 2)) + Math.PI * 4) % (Math.PI * 2);
+        const idx = Math.floor(pointerAngle / step) % pool.length;
+        const winner = pool[idx];
+        lastWinnerIndex = idx;
+        document.getElementById("winnerText").textContent = `🎉 ${winner} 🎉`;
+
+        if (document.getElementById("modeSelect").value === "remove") {
+          pool.splice(idx, 1);
+          drawWheel();
+          renderRoster();
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+
+    init();
+  </script>
+</body>
+</html>
