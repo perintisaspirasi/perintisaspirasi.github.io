@@ -27,17 +27,22 @@
       --danger-soft: #fef2f2;
       --success: #059669;
       --success-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
       --radius: 14px;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
       --nav-h: 64px;
       --sidebar-w: 248px;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       background: var(--bg);
       color: var(--text);
       font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -50,6 +55,7 @@
     /* Auth Gate */
     .auth-shell {
       min-height: 100dvh;
+      width: 100%;
       display: grid;
       place-items: center;
       padding: 20px;
@@ -58,35 +64,50 @@
 
     .auth-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: var(--shadow);
     }
 
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand-row img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 11px;
       object-fit: cover;
       border: 1px solid var(--border);
       background: var(--surface-2);
     }
 
-    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.25; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
     .lang-group {
       display: inline-flex;
+      flex-shrink: 0;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--surface-2);
@@ -100,9 +121,10 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 8px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .lang-btn[aria-pressed="true"] {
@@ -111,7 +133,7 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
 
-    .field { margin-bottom: 14px; }
+    .field { margin-bottom: 12px; min-width: 0; }
     .field label {
       display: block;
       font-size: 13px;
@@ -122,6 +144,8 @@
 
     .input, .select, .textarea {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -142,14 +166,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
+      padding: 10px 13px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
@@ -170,7 +195,7 @@
     }
     .btn-danger:hover { background: #fee2e2; }
 
-    .btn-sm { padding: 7px 10px; font-size: 13px; border-radius: 8px; }
+    .btn-sm { padding: 7px 10px; font-size: 12.5px; border-radius: 8px; }
     .btn-icon { width: 34px; height: 34px; padding: 0; }
 
     .error-text {
@@ -183,9 +208,12 @@
     /* App Layout */
     .app-shell {
       min-height: 100dvh;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       display: grid;
-      grid-template-columns: var(--sidebar-w) 1fr;
-      grid-template-rows: var(--nav-h) 1fr;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      grid-template-rows: var(--nav-h) minmax(0, 1fr);
       grid-template-areas:
         "sidebar topbar"
         "sidebar main";
@@ -193,6 +221,7 @@
 
     .sidebar {
       grid-area: sidebar;
+      min-width: 0;
       background: var(--surface);
       border-right: 1px solid var(--border);
       display: flex;
@@ -252,53 +281,66 @@
 
     .topbar {
       grid-area: topbar;
+      min-width: 0;
+      width: 100%;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       height: var(--nav-h);
-      padding: 0 20px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 10px; }
-    .topbar-title { font-size: 17px; font-weight: 700; margin: 0; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .main {
       grid-area: main;
-      padding: 22px;
-      max-width: 1280px;
+      min-width: 0;
       width: 100%;
+      padding: 20px;
+      max-width: 1280px;
       margin: 0 auto;
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .stat-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 15px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .stat-value { font-size: 24px; font-weight: 700; margin-top: 4px; }
     .stat-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
       border-radius: 12px;
       background: var(--primary-soft);
       color: var(--primary);
@@ -307,6 +349,8 @@
     }
 
     .panel {
+      min-width: 0;
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -314,7 +358,7 @@
     }
 
     .toolbar {
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -323,8 +367,22 @@
       gap: 10px;
     }
 
-    .toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex: 1; }
-    .search-wrap { position: relative; min-width: 220px; flex: 1; max-width: 360px; }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 180px;
+      min-width: 0;
+      max-width: 360px;
+    }
     .search-wrap i {
       position: absolute;
       left: 11px;
@@ -333,19 +391,21 @@
       color: var(--muted);
       width: 16px;
       height: 16px;
+      pointer-events: none;
     }
     .search-wrap input { padding-left: 36px; }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th, td {
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: middle;
+      white-space: nowrap;
     }
     th {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
       background: var(--surface-2);
@@ -358,6 +418,7 @@
     .badge {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 12px;
@@ -367,15 +428,15 @@
     }
     .badge-active { background: var(--success-soft); color: var(--success); }
     .badge-inactive { background: var(--danger-soft); color: var(--danger); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
 
     .actions-cell { display: flex; align-items: center; gap: 6px; }
 
     .empty-state {
-      padding: 44px 20px;
+      padding: 40px 20px;
       text-align: center;
       color: var(--muted);
     }
-    .empty-state i { width: 32px; height: 32px; margin-bottom: 10px; opacity: 0.7; }
 
     /* Mobile Nav */
     .mobile-only { display: none; }
@@ -385,6 +446,7 @@
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
       background: var(--surface);
       border-top: 1px solid var(--border);
       z-index: 30;
@@ -392,13 +454,13 @@
       grid-template-columns: 1fr 1fr;
       gap: 6px;
     }
-    .bottom-nav button {
+    .bottom-nav-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
       font-size: 12px;
       font-weight: 600;
-      padding: 8px;
+      padding: 9px 8px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -406,7 +468,7 @@
       gap: 6px;
       cursor: pointer;
     }
-    .bottom-nav button.active { background: var(--primary-soft); color: var(--primary); }
+    .bottom-nav-btn.active { background: var(--primary-soft); color: var(--primary); }
 
     /* Modal */
     .backdrop {
@@ -415,12 +477,12 @@
       background: rgba(15, 23, 42, 0.45);
       display: grid;
       place-items: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 50;
     }
     .modal {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -431,33 +493,43 @@
       flex-direction: column;
     }
     .modal-head {
-      padding: 16px 20px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
     .modal-head h3 { margin: 0; font-size: 16px; }
-    .modal-body { padding: 18px 20px; overflow-y: auto; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
     .form-span-2 { grid-column: span 2; }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 0;
+      cursor: pointer;
+    }
     .modal-foot {
-      padding: 14px 20px;
+      padding: 13px 18px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
-      right: 18px;
-      bottom: 22px;
+      right: 16px;
+      bottom: 20px;
       z-index: 60;
       background: var(--text);
       color: #fff;
@@ -465,9 +537,7 @@
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      max-width: calc(100vw - 32px);
       box-shadow: var(--shadow);
     }
     .toast.error { background: var(--danger); }
@@ -478,8 +548,8 @@
 
     @media (max-width: 768px) {
       .app-shell {
-        grid-template-columns: 1fr;
-        grid-template-rows: var(--nav-h) 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: var(--nav-h) minmax(0, 1fr);
         grid-template-areas:
           "topbar"
           "main";
@@ -487,10 +557,12 @@
       .sidebar { display: none; }
       .mobile-only { display: inline-flex; }
       .bottom-nav { display: grid; }
-      .main { padding: 14px 14px 86px; }
-      .form-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 0 12px; }
+      .lang-btn { padding: 6px 7px; font-size: 11.5px; }
+      .main { padding: 12px 12px 86px; }
+      .form-grid { grid-template-columns: minmax(0, 1fr); }
       .form-span-2 { grid-column: span 1; }
-      .toast { bottom: 76px; }
+      .toast { bottom: 76px; left: 12px; right: 12px; text-align: center; }
     }
   </style>
 </head>
@@ -498,10 +570,10 @@
   <!-- Admin Password Gate -->
   <section id="authView" class="auth-shell" aria-label="Admin Authentication">
     <div class="auth-card">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:14px;">
-        <div class="brand-row" style="margin-bottom:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:16px;">
+        <div class="brand-row">
           <img src="icon.png" alt="Center Icon" />
-          <div>
+          <div style="min-width:0;">
             <div class="brand-title" data-i18n="centerName">Perintis Aspirasi</div>
             <div class="brand-sub" data-i18n="adminPortal">Front Desk Admin</div>
           </div>
@@ -532,7 +604,7 @@
     <aside class="sidebar">
       <div class="brand-row">
         <img src="icon.png" alt="Center Icon" />
-        <div>
+        <div style="min-width:0;">
           <div class="brand-title" data-i18n="centerName">Perintis Aspirasi</div>
           <div class="brand-sub" data-i18n="adminPortal">Front Desk Admin</div>
         </div>
@@ -560,7 +632,7 @@
 
     <header class="topbar">
       <div class="topbar-left">
-        <img src="icon.png" alt="Icon" class="mobile-only" style="width:30px;height:30px;border-radius:8px;object-fit:cover;border:1px solid var(--border);" />
+        <img src="icon.png" alt="Icon" class="mobile-only" style="width:28px;height:28px;border-radius:8px;object-fit:cover;border:1px solid var(--border);flex-shrink:0;" />
         <h1 id="pageTitle" class="topbar-title" data-i18n="navStudents">Students</h1>
       </div>
 
@@ -608,14 +680,14 @@
               <i data-lucide="search"></i>
               <input id="searchInput" class="input" type="search" />
             </div>
-            <select id="statusFilter" class="select" style="width:auto;min-width:140px;">
+            <select id="statusFilter" class="select" style="width:auto;min-width:128px;">
               <option value="all" data-i18n="filterAll">All Status</option>
               <option value="active" data-i18n="statusActive">Active</option>
               <option value="inactive" data-i18n="statusInactive">Inactive</option>
             </select>
           </div>
 
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="toolbar-actions">
             <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">
               <i data-lucide="download" style="width:15px;height:15px;"></i>
               <span data-i18n="exportCsv">Export CSV</span>
@@ -634,21 +706,21 @@
           </table>
         </div>
         <div id="emptyState" class="empty-state hidden">
-          <i data-lucide="inbox"></i>
+          <i data-lucide="inbox" style="width:32px;height:32px;margin-bottom:8px;opacity:0.7;"></i>
           <div data-i18n="emptyRecords">No records found.</div>
         </div>
       </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Mobile Navigation">
-      <button type="button" class="nav-item active" data-tab="students">
+      <button type="button" class="bottom-nav-btn active" data-tab="students">
         <i data-lucide="graduation-cap" style="width:17px;height:17px;"></i>
         <span data-i18n="navStudents">Students</span>
       </button>
-      <button type="button" class="nav-item" data-tab="teachers">
+      <button type="button" class="bottom-nav-btn" data-tab="teachers">
         <i data-lucide="users" style="width:17px;height:17px;"></i>
         <span data-i18n="navTeachers">Teachers</span>
-      </nav>
+      </button>
     </nav>
   </div>
 
@@ -668,6 +740,48 @@
         <div class="modal-foot">
           <button type="button" id="cancelFormBtn" class="btn btn-secondary" data-i18n="cancel">Cancel</button>
           <button type="submit" id="saveFormBtn" class="btn btn-primary" data-i18n="save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Credential / Password Modal -->
+  <div id="credModal" class="backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="credModalTitle">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <h3 id="credModalTitle" data-i18n="credTitle">Login Credentials</h3>
+        <button type="button" id="closeCredModal" class="btn btn-secondary btn-icon" aria-label="Close">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+      <form id="credForm">
+        <div class="modal-body">
+          <div class="field">
+            <label for="credUsername" data-i18n="fUsername">Login Account</label>
+            <input id="credUsername" name="loginUsername" class="input" required />
+          </div>
+          <div class="field">
+            <label for="credInitialPass" data-i18n="fInitialPass">Initial / Reset Password</label>
+            <input id="credInitialPass" name="initialPassword" class="input tabular" required />
+          </div>
+          <div class="field">
+            <label for="credActivePass" data-i18n="fActivePass">Current Active Password (Firestore)</label>
+            <input id="credActivePass" name="activePassword" class="input tabular" required />
+          </div>
+          <label class="check-row">
+            <input id="credMustChange" name="mustChangePassword" type="checkbox" />
+            <span data-i18n="fMustChange">Require password change on next login</span>
+          </label>
+          <div style="margin-top:8px;">
+            <button type="button" id="resetToInitialBtn" class="btn btn-secondary btn-sm">
+              <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+              <span data-i18n="resetToInitial">Reset Active to Initial</span>
+            </button>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="cancelCredBtn" class="btn btn-secondary" data-i18n="cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-i18n="save">Save</button>
         </div>
       </form>
     </div>
@@ -738,7 +852,7 @@
         statStudents: "学生总数",
         statTeachers: "老师总数",
         statActive: "在籍/在职数",
-        searchPlaceholder: "搜索姓名、编号、电话或邮箱...",
+        searchPlaceholder: "搜索姓名、编号、账号、电话...",
         filterAll: "全部状态",
         statusActive: "启用",
         statusInactive: "停用",
@@ -755,15 +869,15 @@
         confirmDeleteDesc: "确定要删除「{name}」吗？此操作无法撤销。",
         colCode: "编号",
         colName: "姓名",
-        colLevelOrSubject: "年级/班型",
+        colLevelOrSubject: "学校/年级",
         colSubjects: "任教科目",
-        colPhone: "联系电话",
-        colParent: "家长/监护人",
-        colEmail: "邮箱",
+        colAccount: "登录账号",
+        colAuthState: "密码状态",
         colStatus: "状态",
         colActions: "操作",
         fCode: "编号",
         fName: "姓名",
+        fSchool: "学校",
         fLevel: "年级 / 班型",
         fParent: "家长姓名",
         fSubjects: "任教科目",
@@ -771,6 +885,14 @@
         fEmail: "电子邮箱",
         fStatus: "状态",
         fNotes: "备注",
+        fUsername: "登录账号",
+        fInitialPass: "初始密码",
+        fActivePass: "当前生效密码 (Firestore)",
+        fMustChange: "下次登录强制要求修改密码",
+        resetToInitial: "将当前密码重置为初始密码",
+        credTitle: "登录密码管理",
+        mustChangeBadge: "首次需改密",
+        readyBadge: "已设密码",
         savedOk: "已保存至 Firestore",
         deletedOk: "已删除记录",
         fsError: "Firestore 操作失败，请检查网络安全规则或网络。"
@@ -788,7 +910,7 @@
         statStudents: "Jumlah Pelajar",
         statTeachers: "Jumlah Guru",
         statActive: "Rekod Aktif",
-        searchPlaceholder: "Cari nama, ID, telefon atau e-mel...",
+        searchPlaceholder: "Cari nama, ID, akaun, telefon...",
         filterAll: "Semua Status",
         statusActive: "Aktif",
         statusInactive: "Tidak Aktif",
@@ -805,15 +927,15 @@
         confirmDeleteDesc: "Padam \"{name}\"? Tindakan ini tidak boleh diundur.",
         colCode: "ID",
         colName: "Nama",
-        colLevelOrSubject: "Tingkatan / Kelas",
+        colLevelOrSubject: "Sekolah / Tingkatan",
         colSubjects: "Subjek",
-        colPhone: "Telefon",
-        colParent: "Penjaga",
-        colEmail: "E-mel",
+        colAccount: "Akaun",
+        colAuthState: "Kata Laluan",
         colStatus: "Status",
         colActions: "Tindakan",
         fCode: "ID / Kod",
         fName: "Nama Penuh",
+        fSchool: "Sekolah",
         fLevel: "Tingkatan / Kelas",
         fParent: "Nama Penjaga",
         fSubjects: "Subjek Diajar",
@@ -821,6 +943,14 @@
         fEmail: "E-mel",
         fStatus: "Status",
         fNotes: "Catatan",
+        fUsername: "Akaun Log Masuk",
+        fInitialPass: "Kata Laluan Awal",
+        fActivePass: "Kata Laluan Aktif (Firestore)",
+        fMustChange: "Wajib tukar kata laluan pada log masuk seterusnya",
+        resetToInitial: "Tetapkan semula ke kata laluan awal",
+        credTitle: "Pengurusan Kata Laluan",
+        mustChangeBadge: "Tukar Awal",
+        readyBadge: "Ditetapkan",
         savedOk: "Disimpan ke Firestore",
         deletedOk: "Rekod dipadamkan",
         fsError: "Ralat Firestore. Semak peraturan keselamatan atau sambungan."
@@ -838,7 +968,7 @@
         statStudents: "Total Students",
         statTeachers: "Total Teachers",
         statActive: "Active Records",
-        searchPlaceholder: "Search name, ID, phone, or email...",
+        searchPlaceholder: "Search name, ID, account, phone...",
         filterAll: "All Status",
         statusActive: "Active",
         statusInactive: "Inactive",
@@ -855,15 +985,15 @@
         confirmDeleteDesc: "Delete \"{name}\"? This action cannot be undone.",
         colCode: "ID",
         colName: "Name",
-        colLevelOrSubject: "Level / Class",
+        colLevelOrSubject: "School / Level",
         colSubjects: "Subjects",
-        colPhone: "Phone",
-        colParent: "Guardian",
-        colEmail: "Email",
+        colAccount: "Account",
+        colAuthState: "Password",
         colStatus: "Status",
         colActions: "Actions",
         fCode: "ID / Code",
         fName: "Full Name",
+        fSchool: "School",
         fLevel: "Level / Class",
         fParent: "Guardian Name",
         fSubjects: "Subjects Taught",
@@ -871,6 +1001,14 @@
         fEmail: "Email",
         fStatus: "Status",
         fNotes: "Notes",
+        fUsername: "Login Account",
+        fInitialPass: "Initial Password",
+        fActivePass: "Active Password (Firestore)",
+        fMustChange: "Require password change on next login",
+        resetToInitial: "Reset active password to initial",
+        credTitle: "Login Credentials",
+        mustChangeBadge: "Change Required",
+        readyBadge: "Set",
         savedOk: "Saved to Firestore",
         deletedOk: "Record deleted",
         fsError: "Firestore error. Check security rules or network."
@@ -899,6 +1037,7 @@
       search: "",
       status: "all",
       editingId: null,
+      credTarget: null,
       deleteTarget: null,
       unsubs: []
     };
@@ -912,6 +1051,14 @@
       el.classList.remove("hidden");
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function applyLanguage(lang) {
@@ -942,7 +1089,7 @@
       document.getElementById("pageTitle").textContent = isStudents ? t("navStudents") : t("navTeachers");
       document.getElementById("addBtnLabel").textContent = isStudents ? t("addStudent") : t("addTeacher");
 
-      document.querySelectorAll(".nav-item").forEach((btn) => {
+      document.querySelectorAll(".nav-item, .bottom-nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === state.tab);
       });
     }
@@ -955,14 +1102,6 @@
       document.getElementById("activeCount").textContent = String(activeStudents + activeTeachers);
     }
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     function getFilteredRows() {
       const list = state.tab === "students" ? state.students : state.teachers;
       const q = state.search.trim().toLowerCase();
@@ -971,8 +1110,8 @@
         if (state.status !== "all" && st !== state.status) return false;
         if (!q) return true;
         const hay = [
-          item.code, item.name, item.level, item.subjects,
-          item.phone, item.guardian, item.email, item.notes
+          item.code, item.name, item.school, item.level, item.subjects,
+          item.loginUsername, item.phone, item.guardian, item.email, item.notes
         ].join(" ").toLowerCase();
         return hay.includes(q);
       });
@@ -989,8 +1128,8 @@
           <th>${escapeHtml(t("colCode"))}</th>
           <th>${escapeHtml(t("colName"))}</th>
           <th>${escapeHtml(isStudents ? t("colLevelOrSubject") : t("colSubjects"))}</th>
-          <th>${escapeHtml(isStudents ? t("colParent") : t("colEmail"))}</th>
-          <th>${escapeHtml(t("colPhone"))}</th>
+          <th>${escapeHtml(t("colAccount"))}</th>
+          <th>${escapeHtml(t("colAuthState"))}</th>
           <th>${escapeHtml(t("colStatus"))}</th>
           <th>${escapeHtml(t("colActions"))}</th>
         </tr>
@@ -1006,21 +1145,33 @@
 
       tbody.innerHTML = rows.map((item) => {
         const st = item.status || "active";
-        const badgeClass = st === "active" ? "badge-active" : "badge-inactive";
-        const badgeText = st === "active" ? t("statusActive") : t("statusInactive");
-        const fourthCol = isStudents ? (item.guardian || "-") : (item.email || "-");
-        const thirdCol = isStudents ? (item.level || "-") : (item.subjects || "-");
+        const mustChange = item.mustChangePassword !== false;
+        const thirdCol = isStudents
+          ? [item.school, item.level].filter(Boolean).join(" · ") || "-"
+          : (item.subjects || "-");
+        const account = item.loginUsername || item.code || "-";
 
         return `
           <tr>
             <td class="tabular">${escapeHtml(item.code || "-")}</td>
             <td><strong>${escapeHtml(item.name || "-")}</strong></td>
             <td>${escapeHtml(thirdCol)}</td>
-            <td>${escapeHtml(fourthCol)}</td>
-            <td class="tabular">${escapeHtml(item.phone || "-")}</td>
-            <td><span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span></td>
+            <td class="tabular">${escapeHtml(account)}</td>
+            <td>
+              <span class="badge ${mustChange ? "badge-warn" : "badge-active"}">
+                ${escapeHtml(mustChange ? t("mustChangeBadge") : t("readyBadge"))}
+              </span>
+            </td>
+            <td>
+              <span class="badge ${st === "active" ? "badge-active" : "badge-inactive"}">
+                ${escapeHtml(st === "active" ? t("statusActive") : t("statusInactive"))}
+              </span>
+            </td>
             <td>
               <div class="actions-cell">
+                <button type="button" class="btn btn-secondary btn-icon" data-action="cred" data-id="${escapeHtml(item.id)}" aria-label="Credentials">
+                  <i data-lucide="key-round" style="width:15px;height:15px;"></i>
+                </button>
                 <button type="button" class="btn btn-secondary btn-icon" data-action="edit" data-id="${escapeHtml(item.id)}" aria-label="Edit">
                   <i data-lucide="pencil" style="width:15px;height:15px;"></i>
                 </button>
@@ -1062,6 +1213,10 @@
         </div>
         ${isStudents ? `
           <div class="field">
+            <label for="f_school">${escapeHtml(t("fSchool"))}</label>
+            <input id="f_school" name="school" class="input" value="${escapeHtml(record?.school || "")}" placeholder="SMK ..." />
+          </div>
+          <div class="field">
             <label for="f_level">${escapeHtml(t("fLevel"))}</label>
             <input id="f_level" name="level" class="input" value="${escapeHtml(record?.level || "")}" placeholder="Form 5 / SPM" />
           </div>
@@ -1088,9 +1243,15 @@
             <label for="f_email">${escapeHtml(t("fEmail"))}</label>
             <input id="f_email" name="email" type="email" class="input" value="${escapeHtml(record?.email || "")}" />
           </div>
-        ` : `
-          <div class="field"></div>
-        `}
+        ` : ``}
+        <div class="field">
+          <label for="f_username">${escapeHtml(t("fUsername"))}</label>
+          <input id="f_username" name="loginUsername" class="input" value="${escapeHtml(record?.loginUsername || "")}" placeholder="Auto: Code" />
+        </div>
+        <div class="field">
+          <label for="f_initpass">${escapeHtml(t("fInitialPass"))}</label>
+          <input id="f_initpass" name="initialPassword" class="input tabular" value="${escapeHtml(record?.initialPassword || "123456")}" />
+        </div>
         <div class="field form-span-2">
           <label for="f_notes">${escapeHtml(t("fNotes"))}</label>
           <textarea id="f_notes" name="notes" rows="2" class="textarea">${escapeHtml(record?.notes || "")}</textarea>
@@ -1104,6 +1265,22 @@
     function closeFormModal() {
       document.getElementById("formModal").classList.add("hidden");
       state.editingId = null;
+    }
+
+    function openCredModal(record) {
+      state.credTarget = record;
+      document.getElementById("credModalTitle").textContent = `${t("credTitle")} · ${record.name || record.code}`;
+      document.getElementById("credUsername").value = record.loginUsername || record.code || "";
+      document.getElementById("credInitialPass").value = record.initialPassword || "123456";
+      document.getElementById("credActivePass").value = record.activePassword || record.initialPassword || "123456";
+      document.getElementById("credMustChange").checked = record.mustChangePassword !== false;
+      document.getElementById("credModal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeCredModal() {
+      document.getElementById("credModal").classList.add("hidden");
+      state.credTarget = null;
     }
 
     function openDeleteModal(record) {
@@ -1169,8 +1346,7 @@
 
     document.getElementById("authForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = document.getElementById("adminPassInput").value.trim();
-      if (val === ADMIN_PASS) {
+      if (document.getElementById("adminPassInput").value.trim() === ADMIN_PASS) {
         enterApp();
       } else {
         document.getElementById("authError").textContent = t("invalidPass");
@@ -1206,6 +1382,7 @@
       const list = state.tab === "students" ? state.students : state.teachers;
       const record = list.find((x) => x.id === btn.dataset.id);
       if (!record) return;
+      if (btn.dataset.action === "cred") openCredModal(record);
       if (btn.dataset.action === "edit") openFormModal(record);
       if (btn.dataset.action === "delete") openDeleteModal(record);
     });
@@ -1214,16 +1391,46 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       const payload = Object.fromEntries(fd.entries());
+      payload.loginUsername = (payload.loginUsername || payload.code || "").trim();
+      payload.initialPassword = (payload.initialPassword || "123456").trim();
       payload.updatedAt = serverTimestamp();
 
       try {
         if (state.editingId) {
           await updateDoc(doc(db, state.tab, state.editingId), payload);
         } else {
+          payload.activePassword = payload.initialPassword;
+          payload.mustChangePassword = true;
           payload.createdAt = serverTimestamp();
           await addDoc(collection(db, state.tab), payload);
         }
         closeFormModal();
+        showToast(t("savedOk"));
+      } catch {
+        showToast(t("fsError"), true);
+      }
+    });
+
+    document.getElementById("resetToInitialBtn").addEventListener("click", () => {
+      const initVal = document.getElementById("credInitialPass").value.trim();
+      document.getElementById("credActivePass").value = initVal;
+      document.getElementById("credMustChange").checked = true;
+    });
+
+    document.getElementById("credForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.credTarget) return;
+      const payload = {
+        loginUsername: document.getElementById("credUsername").value.trim(),
+        initialPassword: document.getElementById("credInitialPass").value.trim(),
+        activePassword: document.getElementById("credActivePass").value.trim(),
+        mustChangePassword: document.getElementById("credMustChange").checked,
+        passwordUpdatedAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await updateDoc(doc(db, state.tab, state.credTarget.id), payload);
+        closeCredModal();
         showToast(t("savedOk"));
       } catch {
         showToast(t("fsError"), true);
@@ -1244,8 +1451,8 @@
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       const rows = getFilteredRows();
       const headers = state.tab === "students"
-        ? ["id", "code", "name", "level", "guardian", "phone", "email", "status", "notes"]
-        : ["id", "code", "name", "subjects", "email", "phone", "status", "notes"];
+        ? ["id", "code", "name", "school", "level", "guardian", "phone", "email", "loginUsername", "mustChangePassword", "status", "notes"]
+        : ["id", "code", "name", "subjects", "email", "phone", "loginUsername", "mustChangePassword", "status", "notes"];
       const csv = [
         headers.join(","),
         ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
@@ -1261,10 +1468,11 @@
 
     document.getElementById("closeFormModal").addEventListener("click", closeFormModal);
     document.getElementById("cancelFormBtn").addEventListener("click", closeFormModal);
+    document.getElementById("closeCredModal").addEventListener("click", closeCredModal);
+    document.getElementById("cancelCredBtn").addEventListener("click", closeCredModal);
     document.getElementById("closeDeleteModal").addEventListener("click", closeDeleteModal);
     document.getElementById("cancelDeleteBtn").addEventListener("click", closeDeleteModal);
 
-    // Init
     applyLanguage(state.lang);
     if (sessionStorage.getItem(AUTH_KEY) === "1") {
       enterApp();
