@@ -3,68 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucky Wheel | Teacher</title>
-  <link rel="icon" type="image/png" href="../icon.png" />
+  <title>Teacher Dashboard | Perintis Aspirasi</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
+    :root {
+      --bg: #f6f8fb; --surface: #fff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --primary: #1d4ed8; --primary-soft: #eff6ff; --radius: 16px;
+    }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; overflow-x: clip; background: linear-gradient(180deg, #eff6ff 0%, #fefce8 100%); color: #0f172a; font-family: system-ui, sans-serif; min-height: 100dvh; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 16px 16px 40px; }
-    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 2px solid #dbeafe; border-radius: 16px; padding: 12px 14px; margin-bottom: 16px; }
-    .stage { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
-    .wheel-card { position: relative; background: #fff; border: 2px solid #dbeafe; border-radius: 24px; padding: 20px; display: grid; place-items: center; }
-    .pointer { width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 30px solid #ef4444; position: relative; z-index: 2; margin-bottom: -10px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.2)); }
-    canvas { width: 100%; max-width: 380px; height: auto; aspect-ratio: 1; }
-    .winner-banner { margin-top: 14px; font-size: 22px; font-weight: 800; color: #1d4ed8; min-height: 32px; text-align: center; }
-    .side-card { background: #fff; border: 2px solid #dbeafe; border-radius: 20px; padding: 14px; }
-    .btn { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-spin { background: #f59e0b; color: #fff; font-size: 16px; padding: 12px 22px; }
-    .btn-primary { background: #1d4ed8; color: #fff; }
-    .btn-ghost { background: #f1f5f9; color: #0f172a; }
-    .roster-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 10px; background: #f8fafc; margin-bottom: 6px; font-size: 14px; }
-    @media (max-width: 800px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+    html, body { margin: 0; width: 100%; max-width: 100%; overflow-x: clip; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
+    .hidden { display: none !important; }
+    .shell { max-width: 1080px; margin: 0 auto; padding: 16px 16px 92px; min-width: 0; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; min-width: 0; }
+    .quick-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; transition: border-color .15s, transform .15s; }
+    .quick-link:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .icon-box { width: 42px; height: 42px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
+    .auth-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 18px; }
+    .auth-card { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; }
+    .btn { width: 100%; padding: 11px 14px; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); gap: 8px; z-index: 30; }
+    .nav-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; border-radius: 10px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 13px; border: 0; background: transparent; cursor: pointer; }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="bar">
-      <a href="../teacher.html" class="btn btn-ghost" style="text-decoration:none;"><i data-lucide="arrow-left" style="width:16px;"></i>Dashboard</a>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <select id="levelSelect" style="padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;"></select>
-        <select id="modeSelect" style="padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;">
-          <option value="remove">抽到后移除 (Remove)</option>
-          <option value="keep">抽到保留 (Keep)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="stage">
-      <div class="wheel-card">
-        <div class="pointer"></div>
-        <canvas id="wheelCanvas" width="420" height="420"></canvas>
-        <div id="winnerText" class="winner-banner">✨ Ready! ✨</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
-          <button id="spinBtn" class="btn btn-spin"><i data-lucide="sparkles"></i>Spin / 再来一次</button>
-          <button id="reloadBtn" class="btn btn-ghost"><i data-lucide="rotate-ccw" style="width:16px;"></i>重置名单</button>
+  <!-- 1. Login / First-time Password Setup -->
+  <section id="authGate" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand" style="margin-bottom:16px;">
+        <img src="icon.png" alt="Logo" />
+        <div>
+          <div style="font-weight:700;">Teacher Portal</div>
+          <div id="authHint" style="font-size:12px;color:var(--muted);">Sign in with account & initial password</div>
         </div>
       </div>
 
-      <div class="side-card">
-        <div style="font-weight:700;margin-bottom:8px;">名单 (Roster)</div>
-        <div style="display:flex;gap:6px;margin-bottom:10px;">
-          <input id="addNameInput" placeholder="添加名字..." style="flex:1;min-width:0;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;" />
-          <button id="addNameBtn" class="btn btn-primary" style="padding:8px 12px;">+</button>
-        </div>
-        <div id="rosterList"></div>
-      </div>
+      <form id="loginForm">
+        <div class="field"><label for="loginUser">Account / ID</label><input id="loginUser" class="input" required /></div>
+        <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" class="input" required /></div>
+        <button class="btn" type="submit">Sign In</button>
+        <div id="authErr" style="color:#dc2626;font-size:13px;margin-top:8px;"></div>
+      </form>
+
+      <form id="setupPassForm" class="hidden">
+        <div class="field"><label for="newPass">Set New Password</label><input id="newPass" type="password" minlength="6" class="input" required /></div>
+        <div class="field"><label for="confirmPass">Confirm New Password</label><input id="confirmPass" type="password" minlength="6" class="input" required /></div>
+        <button class="btn" type="submit">Save & Enter Dashboard</button>
+        <div id="setupErr" style="color:#dc2626;font-size:13px;margin-top:8px;"></div>
+      </form>
     </div>
+  </section>
+
+  <!-- 2. Dashboard -->
+  <div id="dashView" class="shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.png" alt="Logo" />
+        <div>
+          <div id="teacherName" style="font-weight:700;">Teacher</div>
+          <div id="teacherSubjects" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="nav-btn" data-lang="zh">中文</button>
+        <button class="nav-btn" data-lang="ms">BM</button>
+        <button class="nav-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <section class="grid-2">
+      <a class="quick-link" href="teacher/homework.html">
+        <div class="icon-box"><i data-lucide="file-check-2"></i></div>
+        <div><div style="font-weight:700;">Homework & PDF</div><div style="font-size:12px;color:var(--muted);">Grade, score & Telegram</div></div>
+      </a>
+      <a class="quick-link" href="teacher/attendance.html">
+        <div class="icon-box"><i data-lucide="clipboard-check"></i></div>
+        <div><div style="font-weight:700;">Attendance</div><div style="font-size:12px;color:var(--muted);">Present, late & notes</div></div>
+      </a>
+      <a class="quick-link" href="teacher/exams.html">
+        <div class="icon-box"><i data-lucide="bar-chart-3"></i></div>
+        <div><div style="font-weight:700;">Exams & Graph</div><div style="font-size:12px;color:var(--muted);">Auto roster & stats</div></div>
+      </a>
+      <a class="quick-link" href="teacher/wheel.html">
+        <div class="icon-box"><i data-lucide="dharmachakra"></i></div>
+        <div><div style="font-weight:700;">Lucky Wheel</div><div style="font-size:12px;color:var(--muted);">Kid-friendly Q&A picker</div></div>
+      </a>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:15px;">Timetable</h3>
+        <div id="scheduleList" style="font-size:13.5px;color:var(--muted);">Loading...</div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:15px;">Students</h3>
+        <div id="studentRoster" style="font-size:13.5px;color:var(--muted);">Loading...</div>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <a class="nav-btn active" href="teacher.html"><i data-lucide="home" style="width:16px;"></i><span>Home</span></a>
+      <a class="nav-btn" href="teacher/settings.html"><i data-lucide="settings" style="width:16px;"></i><span>Settings</span></a>
+    </nav>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, query, where, updateDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const db = getFirestore(initializeApp({
+    const firebaseConfig = {
       apiKey: "AIzaSyCkfEdLDlHW7DvGxLpbDY7Us2nb3j7oTjQ",
       authDomain: "perintisaspirasi.firebaseapp.com",
       projectId: "perintisaspirasi",
@@ -72,134 +129,93 @@
       messagingSenderId: "293094185092",
       appId: "1:293094185092:web:ac2b5712db54480c3ccad1",
       measurementId: "G-9ZSWKEZJVT"
-    }));
+    };
+    const db = getFirestore(initializeApp(firebaseConfig));
+    const SESSION_KEY = "pa_teacher_session_v1";
+    let pendingTeacher = null;
 
-    const COLORS = ["#ff6b6b","#ffa94d","#ffd43b","#69db7c","#38d9a9","#4dabf7","#9775fa","#f783ac"];
-    let allStudents = [];
-    let pool = [];
-    let angle = 0;
-    let spinning = false;
-    let lastWinnerIndex = -1;
-
-    const canvas = document.getElementById("wheelCanvas");
-    const ctx = canvas.getContext("2d");
-
-    function drawWheel() {
-      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (!pool.length) {
-        ctx.fillStyle = "#e2e8f0";
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-        return;
-      }
-      const step = (Math.PI * 2) / pool.length;
-      pool.forEach((name, i) => {
-        const start = angle + i * step;
-        const end = start + step;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, r, start, end);
-        ctx.fillStyle = COLORS[i % COLORS.length];
-        ctx.fill();
-        ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(start + step / 2);
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "700 15px system-ui, sans-serif";
-        ctx.textAlign = "right";
-        ctx.fillText(String(name).slice(0, 14), r - 16, 5);
-        ctx.restore();
-      });
-      ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    function detectLang() {
+      const saved = localStorage.getItem("pa_admin_lang_v1");
+      if (saved) return saved;
+      const l = (navigator.languages?.[0] || navigator.language || "en").toLowerCase();
+      if (l.startsWith("zh")) return "zh";
+      if (l.startsWith("ms") || l.startsWith("bm")) return "ms";
+      return "en";
     }
+    document.documentElement.lang = detectLang();
 
-    function renderRoster() {
-      const el = document.getElementById("rosterList");
-      el.innerHTML = pool.map((name, idx) => `
-        <div class="roster-item">
-          <span>🎈 ${name}</span>
-          <button class="btn btn-ghost" style="padding:4px 8px;" data-del="${idx}">✕</button>
-        </div>
-      `).join("");
-    }
+    async function loadDashboard(teacher) {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ id: teacher.id, name: teacher.name }));
+      document.getElementById("authGate").classList.add("hidden");
+      document.getElementById("dashView").classList.remove("hidden");
+      document.getElementById("teacherName").textContent = teacher.name || teacher.code;
+      document.getElementById("teacherSubjects").textContent = teacher.subjects || "";
 
-    function loadLevelPool() {
-      const lvl = document.getElementById("levelSelect").value;
-      pool = allStudents.filter(s => (s.level || "") === lvl).map(s => s.name || s.code);
-      lastWinnerIndex = -1;
-      drawWheel();
-      renderRoster();
-    }
+      const [schedSnap, stuSnap] = await Promise.all([
+        getDocs(query(collection(db, "schedules"), where("teacherId", "==", teacher.id))),
+        getDocs(collection(db, "students"))
+      ]);
+      const scheds = schedSnap.docs.map(d => d.data());
+      document.getElementById("scheduleList").innerHTML = scheds.length
+        ? scheds.map(s => `<div style="padding:6px 0;border-bottom:1px solid var(--border);">${s.dayOfWeek || ""} ${s.timeSlot || ""} · ${s.level || ""} ${s.subject || ""}</div>`).join("")
+        : "No timetable entries yet.";
 
-    async function init() {
-      const snap = await getDocs(collection(db, "students"));
-      allStudents = snap.docs.map(d => d.data());
-      const levels = [...new Set(allStudents.map(s => s.level).filter(Boolean))].sort();
-      const sel = document.getElementById("levelSelect");
-      sel.innerHTML = levels.map(l => `<option value="${l}">${l}</option>`).join("");
-      loadLevelPool();
+      const students = stuSnap.docs.map(d => d.data());
+      document.getElementById("studentRoster").innerHTML = students.length
+        ? students.slice(0, 20).map(s => `<div style="padding:6px 0;border-bottom:1px solid var(--border);"><strong>${s.name || ""}</strong> · ${s.school || "-"} / ${s.level || "-"}</div>`).join("")
+        : "No students yet.";
       lucide.createIcons();
     }
 
-    document.getElementById("levelSelect").addEventListener("change", loadLevelPool);
-    document.getElementById("reloadBtn").addEventListener("click", loadLevelPool);
-
-    document.getElementById("addNameBtn").addEventListener("click", () => {
-      const inp = document.getElementById("addNameInput");
-      const v = inp.value.trim();
-      if (!v) return;
-      pool.push(v);
-      inp.value = "";
-      drawWheel();
-      renderRoster();
-    });
-
-    document.getElementById("rosterList").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-del]");
-      if (!btn) return;
-      pool.splice(Number(btn.dataset.del), 1);
-      drawWheel();
-      renderRoster();
-    });
-
-    document.getElementById("spinBtn").addEventListener("click", () => {
-      if (spinning || !pool.length) return;
-      spinning = true;
-      const startAngle = angle;
-      const extraTurns = (5 + Math.random() * 4) * Math.PI * 2;
-      const targetAngle = startAngle + extraTurns;
-      const duration = 3600;
-      const t0 = performance.now();
-
-      function frame(now) {
-        const p = Math.min(1, (now - t0) / duration);
-        const ease = 1 - Math.pow(1 - p, 3.2); // linear-feel smooth deceleration
-        angle = startAngle + (targetAngle - startAngle) * ease;
-        drawWheel();
-        if (p < 1) return requestAnimationFrame(frame);
-
-        spinning = false;
-        const step = (Math.PI * 2) / pool.length;
-        const pointerAngle = (Math.PI * 1.5 - (angle % (Math.PI * 2)) + Math.PI * 4) % (Math.PI * 2);
-        const idx = Math.floor(pointerAngle / step) % pool.length;
-        const winner = pool[idx];
-        lastWinnerIndex = idx;
-        document.getElementById("winnerText").textContent = `🎉 ${winner} 🎉`;
-
-        if (document.getElementById("modeSelect").value === "remove") {
-          pool.splice(idx, 1);
-          drawWheel();
-          renderRoster();
-        }
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const acc = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPass").value.trim();
+      const snap = await getDocs(collection(db, "teachers"));
+      const match = snap.docs.map(d => ({ id: d.id, ...d.data() })).find(t =>
+        (t.loginUsername === acc || t.code === acc) &&
+        (t.activePassword || t.initialPassword) === pass
+      );
+      if (!match) {
+        document.getElementById("authErr").textContent = "Invalid credentials.";
+        return;
       }
-      requestAnimationFrame(frame);
+      if (match.mustChangePassword !== false) {
+        pendingTeacher = match;
+        document.getElementById("loginForm").classList.add("hidden");
+        document.getElementById("setupPassForm").classList.remove("hidden");
+        document.getElementById("authHint").textContent = "First login: set your new password";
+        return;
+      }
+      loadDashboard(match);
     });
 
-    init();
+    document.getElementById("setupPassForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById("newPass").value;
+      const p2 = document.getElementById("confirmPass").value;
+      if (p1 !== p2) {
+        document.getElementById("setupErr").textContent = "Passwords do not match.";
+        return;
+      }
+      await updateDoc(doc(db, "teachers", pendingTeacher.id), {
+        activePassword: p1,
+        mustChangePassword: false,
+        passwordUpdatedAt: serverTimestamp()
+      });
+      pendingTeacher.mustChangePassword = false;
+      loadDashboard(pendingTeacher);
+    });
+
+    const cached = sessionStorage.getItem(SESSION_KEY);
+    if (cached) {
+      getDocs(collection(db, "teachers")).then(snap => {
+        const parsed = JSON.parse(cached);
+        const found = snap.docs.map(d => ({ id: d.id, ...d.data() })).find(t => t.id === parsed.id);
+        if (found && found.mustChangePassword === false) loadDashboard(found);
+      });
+    }
+    lucide.createIcons();
   </script>
 </body>
 </html>
