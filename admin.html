@@ -208,6 +208,20 @@
     .actions-cell { display: flex; align-items: center; gap: 6px; }
     .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
 
+    /* Telegram Config Section */
+    .tg-stack { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .tg-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .tg-box-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .tg-sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .tg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tg-grid-routes { display: grid; grid-template-columns: 1.1fr 1.4fr 1fr auto auto; gap: 10px; align-items: end; }
+    .tg-check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; height: 38px; cursor: pointer; }
+    .tg-msg { font-size: 13px; margin-top: 10px; min-height: 18px; }
+    .tg-msg.ok { color: var(--success); font-weight: 600; }
+    .tg-msg.err { color: var(--danger); font-weight: 600; }
+
     /* Mon-Fri Timetable Matrix */
     .matrix-grid {
       display: grid;
@@ -256,11 +270,11 @@
       display: none; position: fixed; bottom: 0; left: 0; right: 0; width: 100%;
       background: var(--surface); border-top: 1px solid var(--border); z-index: 30;
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+      grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
     }
     .bottom-nav-btn {
-      border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 600;
-      padding: 8px 4px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+      border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600;
+      padding: 8px 2px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
     }
     .bottom-nav-btn.active { background: var(--primary-soft); color: var(--primary); }
 
@@ -291,6 +305,7 @@
     .toast.error { background: var(--danger); }
 
     @media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .tg-grid-2, .tg-grid-routes { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 768px) {
       .stats-grid { grid-template-columns: 1fr; }
       .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--nav-h) minmax(0, 1fr); grid-template-areas: "topbar" "main"; }
@@ -365,6 +380,10 @@
           <i data-lucide="calendar-days" style="width:18px;height:18px;"></i>
           <span data-i18n="navTimetables">Timetables</span>
         </button>
+        <button type="button" class="nav-item" data-tab="telegram">
+          <i data-lucide="send" style="width:18px;height:18px;"></i>
+          <span data-i18n="navTelegram">Telegram</span>
+        </button>
       </nav>
 
       <div class="sidebar-foot">
@@ -426,7 +445,7 @@
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="recordsPanel">
         <div class="toolbar">
           <div class="toolbar-left">
             <div class="search-wrap">
@@ -475,20 +494,103 @@
           <div data-i18n="emptyRecords">No records found.</div>
         </div>
       </section>
+
+      <!-- Telegram Config Panel -->
+      <section class="panel hidden" id="telegramPanel" aria-label="Telegram Configuration">
+        <div class="tg-stack">
+          <div class="tg-box">
+            <h2 class="tg-box-title"><i data-lucide="radio" style="width:18px;height:18px;color:var(--primary);"></i><span data-i18n="tgWebhookTitle">Webhook Relay Settings</span></h2>
+            <p class="tg-sub" data-i18n="tgWebhookDesc">Keep your Telegram Bot Token in Cloudflare Worker or Cloud Functions secrets. Firestore only stores the relay webhook URL and toggle.</p>
+            <form id="webhookForm">
+              <div class="tg-grid-2">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="webhookUrl" data-i18n="tgWebhookUrl">Webhook URL</label>
+                  <input id="webhookUrl" class="input" type="url" placeholder="https://your-worker.workers.dev/attendance" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label data-i18n="tgAutoPush">Auto Push</label>
+                  <label class="tg-check">
+                    <input id="webhookEnabled" type="checkbox" checked />
+                    <span data-i18n="tgEnablePush">Push automatically when teacher submits attendance</span>
+                  </label>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+                <button class="btn btn-primary btn-sm" type="submit"><i data-lucide="save" style="width:14px;height:14px;"></i><span data-i18n="tgSaveConfig">Save Config</span></button>
+                <button class="btn btn-secondary btn-sm" id="testWebhookBtn" type="button"><i data-lucide="send" style="width:14px;height:14px;"></i><span data-i18n="tgTestWebhook">Send Test</span></button>
+              </div>
+              <div id="webhookMsg" class="tg-msg" role="status"></div>
+            </form>
+          </div>
+
+          <div class="tg-box">
+            <h2 class="tg-box-title"><i data-lucide="hash" style="width:18px;height:18px;color:var(--primary);"></i><span data-i18n="tgRoutesTitle">Channel Routes (telegramChannels)</span></h2>
+            <p class="tg-sub" data-i18n="tgRoutesDesc">Attendance matches channel by level; if unmatched, it falls back to the default route (*).</p>
+            <form id="routeForm" class="tg-grid-routes">
+              <div class="field" style="margin-bottom:0;">
+                <label for="routeLevel" data-i18n="tgRouteLevel">Level / * Default</label>
+                <input id="routeLevel" class="input" list="studentLevels" placeholder="Form 1 or *" required />
+                <datalist id="studentLevels"></datalist>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="routeChannelId" data-i18n="tgChannelId">Channel / Chat ID</label>
+                <input id="routeChannelId" class="input tabular" placeholder="-1001234567890" required />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="routeLabel" data-i18n="tgRouteLabel">Label</label>
+                <input id="routeLabel" class="input" placeholder="Form 1 Parents / Main" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label data-i18n="colStatus">Status</label>
+                <label class="tg-check"><input id="routeEnabled" type="checkbox" checked /><span data-i18n="statusActive">Active</span></label>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label data-i18n="tgDefault">Default</label>
+                <label class="tg-check"><input id="routeDefault" type="checkbox" /><span data-i18n="tgDefaultShort">Default</span></label>
+              </div>
+              <div style="grid-column:1 / -1;display:flex;gap:8px;margin-top:4px;">
+                <button class="btn btn-primary btn-sm" type="submit"><i data-lucide="plus" style="width:14px;height:14px;"></i><span data-i18n="tgSaveRoute">Save Route</span></button>
+                <button class="btn btn-secondary btn-sm" id="resetRouteBtn" type="button" data-i18n="tgClear">Clear</button>
+              </div>
+            </form>
+            <div id="routeMsg" class="tg-msg" role="status"></div>
+
+            <div class="table-wrap" style="margin-top:12px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colLevel">Level</th>
+                    <th data-i18n="tgChannelId">Channel ID</th>
+                    <th data-i18n="tgRouteLabel">Label</th>
+                    <th data-i18n="colStatus">Status</th>
+                    <th data-i18n="tgDefault">Default</th>
+                    <th data-i18n="colActions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="routesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Mobile Navigation">
       <button type="button" class="bottom-nav-btn active" data-tab="students">
-        <i data-lucide="graduation-cap" style="width:16px;height:16px;"></i>
+        <i data-lucide="graduation-cap" style="width:15px;height:15px;"></i>
         <span data-i18n="navStudents">Students</span>
       </button>
       <button type="button" class="bottom-nav-btn" data-tab="teachers">
-        <i data-lucide="users" style="width:16px;height:16px;"></i>
+        <i data-lucide="users" style="width:15px;height:15px;"></i>
         <span data-i18n="navTeachers">Teachers</span>
       </button>
       <button type="button" class="bottom-nav-btn" data-tab="timetables">
-        <i data-lucide="calendar-days" style="width:16px;height:16px;"></i>
+        <i data-lucide="calendar-days" style="width:15px;height:15px;"></i>
         <span data-i18n="navTimetables">Timetables</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="telegram">
+        <i data-lucide="send" style="width:15px;height:15px;"></i>
+        <span data-i18n="navTelegram">Telegram</span>
       </button>
     </nav>
   </div>
@@ -581,7 +683,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp
+      getFirestore, collection, addDoc, setDoc, getDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -618,6 +720,7 @@
         navStudents: "学生管理",
         navTeachers: "老师管理",
         navTimetables: "教室时间表",
+        navTelegram: "Telegram 配置",
         lockBtn: "锁定",
         statStudents: "学生总数",
         statTeachers: "老师总数",
@@ -638,7 +741,7 @@
         editTeacher: "修改老师资料",
         editSlot: "修改时间表时段",
         emptyRecords: "暂无符合条件的记录。",
-        cancel: "取消", save: "保存", delete: "删除",
+        cancel: "取消", save: "保存", delete: "删除", edit: "编辑",
         confirmDeleteTitle: "确认删除",
         confirmDeleteDesc: "确定要删除「{name}」吗？此操作无法撤销。",
         colCode: "编号", colName: "姓名", colLevelOrSubject: "学校/年级",
@@ -659,7 +762,30 @@
         dobInvalid: "生日格式必须为 8 位数字 yyyymmdd（例如 20150919）。",
         timeInvalid: "结束时间必须晚于开始时间。",
         savedOk: "已保存至 Firestore", deletedOk: "已删除记录",
-        fsError: "Firestore 操作失败，请检查网络安全规则或网络。"
+        fsError: "Firestore 操作失败，请检查网络安全规则或网络。",
+        tgWebhookTitle: "Webhook 中转配置",
+        tgWebhookDesc: "请将 Telegram Bot Token 放在 Cloudflare Worker 或 Cloud Functions 环境变量中；Firestore 只保存中转 webhookUrl 与开关。",
+        tgWebhookUrl: "中转 Webhook URL",
+        tgAutoPush: "推送开关",
+        tgEnablePush: "老师提交点名后自动推送",
+        tgSaveConfig: "保存全局配置",
+        tgTestWebhook: "发送测试消息",
+        tgWebhookSaved: "全局 Webhook 配置已保存。",
+        tgNeedUrl: "请先填写中转 Webhook URL。",
+        tgTesting: "正在发送测试请求...",
+        tgTestOk: "测试请求已成功响应。",
+        tgTestFail: "测试失败：请确认 Worker/Function 地址与 CORS 配置。",
+        tgRoutesTitle: "频道路由映射（telegramChannels）",
+        tgRoutesDesc: "老师提交点名时会按 level 匹配频道；未命中时回退到默认频道（*）。",
+        tgRouteLevel: "班级 / 年级（或 * 默认）",
+        tgChannelId: "Channel / Chat ID",
+        tgRouteLabel: "备注名称",
+        tgDefault: "默认",
+        tgDefaultShort: "默认",
+        tgSaveRoute: "新增 / 更新路由",
+        tgClear: "清空",
+        tgRouteSaved: "频道路由已保存。",
+        tgNoRoutes: "尚未配置任何频道路由。"
       },
       ms: {
         docTitle: "Portal Admin | Perintis Aspirasi",
@@ -668,7 +794,7 @@
         passwordLabel: "Kata Laluan Admin",
         unlockBtn: "Buka Portal Admin",
         invalidPass: "Kata laluan tidak sah.",
-        navStudents: "Pelajar", navTeachers: "Guru", navTimetables: "Jadual Kelas",
+        navStudents: "Pelajar", navTeachers: "Guru", navTimetables: "Jadual Kelas", navTelegram: "Telegram",
         lockBtn: "Kunci",
         statStudents: "Jumlah Pelajar", statTeachers: "Jumlah Guru",
         statSlots: "Slot Mingguan", statActive: "Rekod Aktif",
@@ -680,7 +806,7 @@
         addStudent: "Daftar Pelajar", addTeacher: "Daftar Guru", addSlot: "Tambah Slot",
         editStudent: "Kemaskini Pelajar", editTeacher: "Kemaskini Guru", editSlot: "Kemaskini Slot",
         emptyRecords: "Tiada rekod ditemui.",
-        cancel: "Batal", save: "Simpan", delete: "Padam",
+        cancel: "Batal", save: "Simpan", delete: "Padam", edit: "Edit",
         confirmDeleteTitle: "Sahkan Pemadaman",
         confirmDeleteDesc: "Padam \"{name}\"? Tindakan ini tidak boleh diundur.",
         colCode: "ID", colName: "Nama", colLevelOrSubject: "Sekolah/Tahun",
@@ -702,7 +828,18 @@
         dobInvalid: "Format tarikh lahir mesti 8 digit yyyymmdd (cth: 20150919).",
         timeInvalid: "Masa tamat mesti selepas masa mula.",
         savedOk: "Disimpan ke Firestore", deletedOk: "Rekod dipadamkan",
-        fsError: "Ralat Firestore."
+        fsError: "Ralat Firestore.",
+        tgWebhookTitle: "Tetapan Webhook Relay",
+        tgWebhookDesc: "Simpan Bot Token dalam rahsia Worker/Functions. Firestore hanya menyimpan webhookUrl dan suis.",
+        tgWebhookUrl: "URL Webhook", tgAutoPush: "Auto Hantar", tgEnablePush: "Hantar automatik selepas guru hantar kehadiran",
+        tgSaveConfig: "Simpan Tetapan", tgTestWebhook: "Uji Hantar", tgWebhookSaved: "Tetapan webhook disimpan.",
+        tgNeedUrl: "Masukkan URL webhook dahulu.", tgTesting: "Menghantar ujian...",
+        tgTestOk: "Ujian berjaya.", tgTestFail: "Ujian gagal. Semak URL & CORS.",
+        tgRoutesTitle: "Laluan Saluran (telegramChannels)",
+        tgRoutesDesc: "Padanan mengikut tahun; jika tiada, guna laluan lalai (*).",
+        tgRouteLevel: "Tahun / * Lalai", tgChannelId: "Channel / Chat ID", tgRouteLabel: "Label",
+        tgDefault: "Lalai", tgDefaultShort: "Lalai", tgSaveRoute: "Simpan Laluan", tgClear: "Kosongkan",
+        tgRouteSaved: "Laluan saluran disimpan.", tgNoRoutes: "Tiada laluan saluran."
       },
       en: {
         docTitle: "Admin Portal | Perintis Aspirasi",
@@ -711,7 +848,7 @@
         passwordLabel: "Admin Password",
         unlockBtn: "Unlock Admin",
         invalidPass: "Incorrect password.",
-        navStudents: "Students", navTeachers: "Teachers", navTimetables: "Timetables",
+        navStudents: "Students", navTeachers: "Teachers", navTimetables: "Timetables", navTelegram: "Telegram",
         lockBtn: "Lock",
         statStudents: "Total Students", statTeachers: "Total Teachers",
         statSlots: "Weekly Slots", statActive: "Active Records",
@@ -723,7 +860,7 @@
         addStudent: "Register Student", addTeacher: "Register Teacher", addSlot: "Add Slot",
         editStudent: "Edit Student", editTeacher: "Edit Teacher", editSlot: "Edit Slot",
         emptyRecords: "No records found.",
-        cancel: "Cancel", save: "Save", delete: "Delete",
+        cancel: "Cancel", save: "Save", delete: "Delete", edit: "Edit",
         confirmDeleteTitle: "Confirm Deletion",
         confirmDeleteDesc: "Delete \"{name}\"? This action cannot be undone.",
         colCode: "ID", colName: "Name", colLevelOrSubject: "School/Level",
@@ -745,7 +882,18 @@
         dobInvalid: "DOB must be 8 digits yyyymmdd (e.g., 20150919).",
         timeInvalid: "End time must be after start time.",
         savedOk: "Saved to Firestore", deletedOk: "Record deleted",
-        fsError: "Firestore error."
+        fsError: "Firestore error.",
+        tgWebhookTitle: "Webhook Relay Settings",
+        tgWebhookDesc: "Keep your Telegram Bot Token in Cloudflare Worker or Cloud Functions secrets. Firestore only stores the relay webhook URL and toggle.",
+        tgWebhookUrl: "Webhook URL", tgAutoPush: "Auto Push", tgEnablePush: "Push automatically when teacher submits attendance",
+        tgSaveConfig: "Save Config", tgTestWebhook: "Send Test", tgWebhookSaved: "Webhook config saved.",
+        tgNeedUrl: "Enter a webhook URL first.", tgTesting: "Sending test...",
+        tgTestOk: "Test request succeeded.", tgTestFail: "Test failed. Check URL and CORS.",
+        tgRoutesTitle: "Channel Routes (telegramChannels)",
+        tgRoutesDesc: "Attendance matches channel by level; if unmatched, it falls back to the default route (*).",
+        tgRouteLevel: "Level / * Default", tgChannelId: "Channel / Chat ID", tgRouteLabel: "Label",
+        tgDefault: "Default", tgDefaultShort: "Default", tgSaveRoute: "Save Route", tgClear: "Clear",
+        tgRouteSaved: "Channel route saved.", tgNoRoutes: "No channel routes configured."
       }
     };
 
@@ -768,6 +916,8 @@
       students: [],
       teachers: [],
       timetables: [],
+      telegramRoutes: [],
+      editingRouteId: null,
       search: "",
       status: "all",
       room: "all",
@@ -787,6 +937,12 @@
       el.classList.remove("hidden");
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function setTgMsg(id, text, isErr = false) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = "tg-msg " + (text ? (isErr ? "err" : "ok") : "");
     }
 
     function escapeHtml(s) {
@@ -814,15 +970,20 @@
       renderTabMeta();
       renderStats();
       renderRoomFilter();
+      renderTelegramRoutes();
       renderCurrentTab();
       lucide.createIcons();
     }
 
     function renderTabMeta() {
-      const titleMap = { students: "navStudents", teachers: "navTeachers", timetables: "navTimetables" };
+      const titleMap = { students: "navStudents", teachers: "navTeachers", timetables: "navTimetables", telegram: "navTelegram" };
       const addMap = { students: "addStudent", teachers: "addTeacher", timetables: "addSlot" };
       document.getElementById("pageTitle").textContent = t(titleMap[state.tab]);
-      document.getElementById("addBtnLabel").textContent = t(addMap[state.tab]);
+      if (addMap[state.tab]) document.getElementById("addBtnLabel").textContent = t(addMap[state.tab]);
+
+      const isTg = state.tab === "telegram";
+      document.getElementById("recordsPanel").classList.toggle("hidden", isTg);
+      document.getElementById("telegramPanel").classList.toggle("hidden", !isTg);
 
       const isTT = state.tab === "timetables";
       document.getElementById("statusFilter").classList.toggle("hidden", isTT);
@@ -852,6 +1013,37 @@
         rooms.map((r) => `<option value="${escapeHtml(r)}" ${r === prev ? "selected" : ""}>${escapeHtml(r)}</option>`).join("");
     }
 
+    function renderStudentLevelDatalist() {
+      const levels = [...new Set(state.students.map((s) => String(s.level || "").trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      document.getElementById("studentLevels").innerHTML =
+        ["*", ...levels].map((l) => `<option value="${escapeHtml(l)}"></option>`).join("");
+    }
+
+    function renderTelegramRoutes() {
+      const tbody = document.getElementById("routesTbody");
+      if (!tbody) return;
+      if (!state.telegramRoutes.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">${escapeHtml(t("tgNoRoutes"))}</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.telegramRoutes.map((r) => {
+        const enabled = r.enabled !== false;
+        const isDef = Boolean(r.isDefault || r.level === "*");
+        return `<tr>
+          <td><strong>${escapeHtml(r.level || "-")}</strong></td>
+          <td class="tabular">${escapeHtml(r.channelId || "-")}</td>
+          <td>${escapeHtml(r.label || "-")}</td>
+          <td><span class="badge ${enabled ? "badge-active" : "badge-inactive"}">${escapeHtml(enabled ? t("statusActive") : t("statusInactive"))}</span></td>
+          <td>${isDef ? `<span class="badge">${escapeHtml(t("tgDefaultShort"))}</span>` : "-"}</td>
+          <td><div class="actions-cell">
+            <button type="button" class="btn btn-secondary btn-sm" data-route-edit="${escapeHtml(r.id)}">${escapeHtml(t("edit"))}</button>
+            <button type="button" class="btn btn-danger btn-sm" data-route-del="${escapeHtml(r.id)}">${escapeHtml(t("delete"))}</button>
+          </div></td>
+        </tr>`;
+      }).join("");
+    }
+
     function getFilteredRows() {
       const q = state.search.trim().toLowerCase();
       if (state.tab === "timetables") {
@@ -876,6 +1068,7 @@
     }
 
     function renderCurrentTab() {
+      if (state.tab === "telegram") return;
       const tableSec = document.getElementById("tableSection");
       const matrixSec = document.getElementById("matrixSection");
       const empty = document.getElementById("emptyState");
@@ -1163,6 +1356,7 @@
       state.unsubs.push(onSnapshot(collection(db, "students"), (snap) => {
         state.students = mapSnap(snap).sort((a, b) => String(a.code || a.name || "").localeCompare(String(b.code || b.name || "")));
         renderStats();
+        renderStudentLevelDatalist();
         if (state.tab === "students") renderCurrentTab();
       }, () => showToast(t("fsError"), true)));
 
@@ -1177,6 +1371,21 @@
         renderStats();
         renderRoomFilter();
         if (state.tab === "timetables") renderCurrentTab();
+      }, () => showToast(t("fsError"), true)));
+
+      state.unsubs.push(onSnapshot(doc(db, "settings", "telegram"), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        document.getElementById("webhookUrl").value = d.webhookUrl || "";
+        document.getElementById("webhookEnabled").checked = d.enabled !== false;
+      }, () => showToast(t("fsError"), true)));
+
+      state.unsubs.push(onSnapshot(collection(db, "telegramChannels"), (snap) => {
+        state.telegramRoutes = mapSnap(snap).sort((a, b) =>
+          Number(Boolean(b.isDefault || b.level === "*")) - Number(Boolean(a.isDefault || a.level === "*")) ||
+          String(a.level || "").localeCompare(String(b.level || ""))
+        );
+        renderTelegramRoutes();
       }, () => showToast(t("fsError"), true)));
     }
 
@@ -1239,6 +1448,98 @@
     };
     document.getElementById("tableBody").addEventListener("click", handleActionClick);
     document.getElementById("matrixGrid").addEventListener("click", handleActionClick);
+
+    /* Telegram handlers */
+    document.getElementById("webhookForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setTgMsg("webhookMsg", "");
+      try {
+        await setDoc(doc(db, "settings", "telegram"), {
+          webhookUrl: document.getElementById("webhookUrl").value.trim(),
+          enabled: document.getElementById("webhookEnabled").checked,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        setTgMsg("webhookMsg", t("tgWebhookSaved"), false);
+        showToast(t("savedOk"));
+      } catch {
+        setTgMsg("webhookMsg", t("fsError"), true);
+        showToast(t("fsError"), true);
+      }
+    });
+
+    document.getElementById("testWebhookBtn").addEventListener("click", async () => {
+      const url = document.getElementById("webhookUrl").value.trim();
+      if (!url) return setTgMsg("webhookMsg", t("tgNeedUrl"), true);
+      setTgMsg("webhookMsg", t("tgTesting"), false);
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ test: true, source: "admin.html", text: "Attendance Telegram webhook test OK" })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setTgMsg("webhookMsg", t("tgTestOk"), false);
+      } catch {
+        setTgMsg("webhookMsg", t("tgTestFail"), true);
+      }
+    });
+
+    document.getElementById("routeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setTgMsg("routeMsg", "");
+      const level = document.getElementById("routeLevel").value.trim();
+      const channelId = document.getElementById("routeChannelId").value.trim();
+      const label = document.getElementById("routeLabel").value.trim();
+      const enabled = document.getElementById("routeEnabled").checked;
+      const isDefault = document.getElementById("routeDefault").checked || level === "*";
+      const docId = state.editingRouteId || (level === "*" ? "default" : level.toLowerCase().replace(/[^a-z0-9_-]/g, "_"));
+
+      try {
+        await setDoc(doc(db, "telegramChannels", docId), {
+          level, channelId, label, enabled, isDefault, updatedAt: serverTimestamp()
+        }, { merge: true });
+        state.editingRouteId = null;
+        e.target.reset();
+        document.getElementById("routeEnabled").checked = true;
+        setTgMsg("routeMsg", t("tgRouteSaved"), false);
+        showToast(t("savedOk"));
+      } catch {
+        setTgMsg("routeMsg", t("fsError"), true);
+        showToast(t("fsError"), true);
+      }
+    });
+
+    document.getElementById("resetRouteBtn").addEventListener("click", () => {
+      state.editingRouteId = null;
+      document.getElementById("routeForm").reset();
+      document.getElementById("routeEnabled").checked = true;
+      setTgMsg("routeMsg", "");
+    });
+
+    document.getElementById("routesTbody").addEventListener("click", async (e) => {
+      const editId = e.target.dataset.routeEdit;
+      const delId = e.target.dataset.routeDel;
+      if (editId) {
+        const snap = await getDoc(doc(db, "telegramChannels", editId));
+        if (!snap.exists()) return;
+        const d = snap.data();
+        state.editingRouteId = snap.id;
+        document.getElementById("routeLevel").value = d.level || "";
+        document.getElementById("routeChannelId").value = d.channelId || "";
+        document.getElementById("routeLabel").value = d.label || "";
+        document.getElementById("routeEnabled").checked = d.enabled !== false;
+        document.getElementById("routeDefault").checked = Boolean(d.isDefault);
+      } else if (delId) {
+        try {
+          await deleteDoc(doc(db, "telegramChannels", delId));
+          setTgMsg("routeMsg", t("deletedOk"), false);
+          showToast(t("deletedOk"));
+        } catch {
+          setTgMsg("routeMsg", t("fsError"), true);
+          showToast(t("fsError"), true);
+        }
+      }
+    });
 
     document.getElementById("recordForm").addEventListener("submit", async (e) => {
       e.preventDefault();
