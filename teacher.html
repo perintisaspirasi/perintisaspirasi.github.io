@@ -22,7 +22,6 @@
       --primary-hover: #1e40af;
       --primary-soft: #eff6ff;
       --danger: #dc2626;
-      --danger-soft: #fef2f2;
       --radius: 16px;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
     }
@@ -173,6 +172,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
+      align-items: start;
     }
 
     .card {
@@ -218,6 +218,64 @@
       gap: 10px;
     }
     .row-item:last-child { border-bottom: 0; }
+
+    /* Drawer / Accordion for Student Classes */
+    .drawer-list { display: flex; flex-direction: column; gap: 8px; }
+    .drawer-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .drawer-trigger {
+      width: 100%;
+      border: 0;
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 11px 13px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .drawer-trigger[aria-expanded="true"] {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .drawer-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .drawer-panel {
+      padding: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .roster-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .roster-table th, .roster-table td {
+      padding: 9px 11px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .roster-table th {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #fafcff;
+    }
+    .chevron { transition: transform 0.18s ease; }
+    .drawer-trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
 
     /* Bottom Navigation (Home / Settings only) */
     .bottom-nav {
@@ -351,7 +409,7 @@
         </div>
       </a>
       <a class="quick-link" href="teacher/wheel.html">
-        <div class="icon-box"><i data-lucide="dharmachakra"></i></div>
+        <div class="icon-box"><i data-lucide="disc-3"></i></div>
         <div style="min-width:0;">
           <div style="font-weight:700;" data-i18n="modWheel">Lucky Wheel</div>
           <div style="font-size:12px;color:var(--muted);" data-i18n="modWheelSub">Classroom Q&A picker</div>
@@ -365,8 +423,8 @@
         <div id="scheduleList" style="color:var(--muted);font-size:13.5px;">-</div>
       </div>
       <div class="card">
-        <h3 style="margin:0 0 10px;font-size:15px;" data-i18n="rosterTitle">Students</h3>
-        <div id="studentRoster" style="color:var(--muted);font-size:13.5px;">-</div>
+        <h3 style="margin:0 0 10px;font-size:15px;" data-i18n="rosterTitle">Students by Level</h3>
+        <div id="studentDrawers" class="drawer-list" style="color:var(--muted);font-size:13.5px;">-</div>
       </div>
     </section>
 
@@ -433,9 +491,16 @@
         modWheel: "课堂抽人轮盘",
         modWheelSub: "按年级抽选回答问题",
         timetableTitle: "上课时间表",
-        rosterTitle: "学生名单",
+        rosterTitle: "学生名单（按年级抽屉）",
         noSchedule: "暂无排课记录。",
         noStudents: "暂无学生记录。",
+        unassignedLevel: "未分年级",
+        colNo: "#",
+        colName: "姓名",
+        colDob: "生日 (yyyymmdd)",
+        colSchool: "学校",
+        colGender: "性别",
+        studentsSuffix: "人",
         navHome: "首页",
         navSettings: "设置"
       },
@@ -462,9 +527,16 @@
         modWheel: "Roda Cabutan",
         modWheelSub: "Pilih pelajar untuk menjawab",
         timetableTitle: "Jadual Waktu",
-        rosterTitle: "Senarai Pelajar",
+        rosterTitle: "Senarai Pelajar (Mengikut Tahun)",
         noSchedule: "Tiada jadual lagi.",
         noStudents: "Tiada rekod pelajar.",
+        unassignedLevel: "Tiada Tahun",
+        colNo: "#",
+        colName: "Nama",
+        colDob: "Tarikh Lahir (yyyymmdd)",
+        colSchool: "Sekolah",
+        colGender: "Jantina",
+        studentsSuffix: "pelajar",
         navHome: "Utama",
         navSettings: "Tetapan"
       },
@@ -491,9 +563,16 @@
         modWheel: "Lucky Wheel",
         modWheelSub: "Classroom Q&A picker",
         timetableTitle: "Timetable",
-        rosterTitle: "Students",
+        rosterTitle: "Students by Level",
         noSchedule: "No timetable entries yet.",
         noStudents: "No students yet.",
+        unassignedLevel: "Unassigned",
+        colNo: "#",
+        colName: "Name",
+        colDob: "DOB (yyyymmdd)",
+        colSchool: "School",
+        colGender: "Gender",
+        studentsSuffix: "students",
         navHome: "Home",
         navSettings: "Settings"
       }
@@ -515,6 +594,8 @@
 
     let currentLang = detectLang();
     let pendingTeacher = null;
+    let cachedStudents = [];
+    let openLevels = new Set();
     const t = (k) => I18N[currentLang]?.[k] ?? I18N.en[k] ?? k;
 
     function escapeHtml(s) {
@@ -523,6 +604,83 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function formatGender(g) {
+      const v = String(g || "").trim().toLowerCase();
+      if (!v) return "-";
+      if (currentLang === "zh") {
+        if (v === "m" || v === "male" || v === "男") return "男";
+        if (v === "f" || v === "female" || v === "女") return "女";
+      } else if (currentLang === "ms") {
+        if (v === "m" || v === "male" || v === "男") return "Lelaki";
+        if (v === "f" || v === "female" || v === "女") return "Perempuan";
+      }
+      return g;
+    }
+
+    function renderStudentDrawers() {
+      const el = document.getElementById("studentDrawers");
+      if (!cachedStudents.length) {
+        el.innerHTML = `<div>${escapeHtml(t("noStudents"))}</div>`;
+        return;
+      }
+
+      const groups = new Map();
+      for (const s of cachedStudents) {
+        const lvl = String(s.level || "").trim() || t("unassignedLevel");
+        if (!groups.has(lvl)) groups.set(lvl, []);
+        groups.get(lvl).push(s);
+      }
+
+      const levels = [...groups.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      if (!openLevels.size && levels.length) {
+        openLevels.add(levels[0]);
+      }
+
+      el.innerHTML = levels.map((lvl) => {
+        const list = groups.get(lvl).slice().sort((a, b) =>
+          String(a.code || a.name || "").localeCompare(String(b.code || b.name || ""), undefined, { numeric: true })
+        );
+        const isOpen = openLevels.has(lvl);
+        const rowsHtml = list.map((s, idx) => `
+          <tr>
+            <td class="tabular">${idx + 1}</td>
+            <td><strong>${escapeHtml(s.name || s.code || "-")}</strong></td>
+            <td class="tabular">${escapeHtml(s.dob || s.birthDate || "-")}</td>
+            <td>${escapeHtml(s.school || "-")}</td>
+            <td>${escapeHtml(formatGender(s.gender))}</td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="drawer-item" data-level="${escapeHtml(lvl)}">
+            <button type="button" class="drawer-trigger" aria-expanded="${isOpen ? "true" : "false"}">
+              <span>${escapeHtml(lvl)}</span>
+              <span class="drawer-meta tabular">
+                <span>${list.length} ${escapeHtml(t("studentsSuffix"))}</span>
+                <i data-lucide="chevron-down" class="chevron" style="width:16px;height:16px;"></i>
+              </span>
+            </button>
+            <div class="drawer-panel ${isOpen ? "" : "hidden"}">
+              <table class="roster-table">
+                <thead>
+                  <tr>
+                    <th>${escapeHtml(t("colNo"))}</th>
+                    <th>${escapeHtml(t("colName"))}</th>
+                    <th>${escapeHtml(t("colDob"))}</th>
+                    <th>${escapeHtml(t("colSchool"))}</th>
+                    <th>${escapeHtml(t("colGender"))}</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      lucide.createIcons();
     }
 
     function applyLang(lang) {
@@ -537,6 +695,9 @@
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
       });
+      if (!document.getElementById("dashView").classList.contains("hidden")) {
+        renderStudentDrawers();
+      }
       lucide.createIcons();
     }
 
@@ -584,21 +745,25 @@
             `).join("")
           : `<div>${escapeHtml(t("noSchedule"))}</div>`;
 
-        const students = stuSnap.docs.map((d) => d.data());
-        document.getElementById("studentRoster").innerHTML = students.length
-          ? students.slice(0, 25).map((s) => `
-              <div class="row-item">
-                <span><strong>${escapeHtml(s.name || s.code || "")}</strong></span>
-                <span style="color:var(--muted);">${escapeHtml([s.school, s.level].filter(Boolean).join(" / ") || "-")}</span>
-              </div>
-            `).join("")
-          : `<div>${escapeHtml(t("noStudents"))}</div>`;
+        cachedStudents = stuSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderStudentDrawers();
       } catch (err) {
         console.error(err);
       }
 
       applyLang(currentLang);
     }
+
+    document.getElementById("studentDrawers").addEventListener("click", (e) => {
+      const btn = e.target.closest(".drawer-trigger");
+      if (!btn) return;
+      const item = btn.closest(".drawer-item");
+      const lvl = item?.dataset.level;
+      if (!lvl) return;
+      if (openLevels.has(lvl)) openLevels.delete(lvl);
+      else openLevels.add(lvl);
+      renderStudentDrawers();
+    });
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLang(btn.dataset.lang));
