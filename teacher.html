@@ -138,6 +138,23 @@
     .btn:hover { background: var(--primary-hover); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-ghost:hover { background: var(--surface-2); }
+
     .err-text { color: var(--danger); font-size: 13px; margin-top: 8px; min-height: 18px; }
 
     /* Dashboard */
@@ -160,6 +177,7 @@
       margin-bottom: 16px;
       min-width: 0;
     }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .grid-4 {
       display: grid;
@@ -209,15 +227,30 @@
       place-items: center;
     }
 
-    .row-item {
-      padding: 8px 0;
+    /* Timetable grouping */
+    .day-block { margin-bottom: 12px; }
+    .day-block:last-child { margin-bottom: 0; }
+    .day-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 8px;
+      padding: 5px 10px;
+      margin-bottom: 6px;
+    }
+    .slot-row {
+      padding: 9px 4px;
       border-bottom: 1px solid var(--border);
       font-size: 13.5px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
-    .row-item:last-child { border-bottom: 0; }
+    .slot-row:last-child { border-bottom: 0; }
+    .slot-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .slot-time { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
 
     /* Drawer / Accordion for Student Classes */
     .drawer-list { display: flex; flex-direction: column; gap: 8px; }
@@ -313,6 +346,8 @@
     @media (max-width: 720px) {
       .grid-4, .grid-2 { grid-template-columns: minmax(0, 1fr); }
       .shell { padding: 12px 12px 92px; }
+      .topbar { flex-wrap: wrap; }
+      .topbar-right { width: 100%; justify-content: flex-end; }
     }
   </style>
 </head>
@@ -379,10 +414,16 @@
           <div id="teacherMeta" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
         </div>
       </div>
-      <div class="lang-group" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-        <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <div class="topbar-right">
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="logoutBtn" class="btn-ghost">
+          <i data-lucide="log-out" style="width:14px;height:14px;"></i>
+          <span data-i18n="logout">Logout</span>
+        </button>
       </div>
     </header>
 
@@ -419,7 +460,7 @@
 
     <section class="grid-2">
       <div class="card">
-        <h3 style="margin:0 0 10px;font-size:15px;" data-i18n="timetableTitle">Timetable</h3>
+        <h3 style="margin:0 0 10px;font-size:15px;" data-i18n="timetableTitle">My Timetable (Mon-Fri)</h3>
         <div id="scheduleList" style="color:var(--muted);font-size:13.5px;">-</div>
       </div>
       <div class="card">
@@ -446,8 +487,7 @@
       getFirestore,
       collection,
       getDocs,
-      query,
-      where,
+      onSnapshot,
       updateDoc,
       doc,
       serverTimestamp
@@ -467,6 +507,14 @@
     const SESSION_KEY = "pa_teacher_session_v1";
     const LANG_KEY = "pa_admin_lang_v1";
 
+    const DAYS = [
+      { key: "1", zh: "星期一", ms: "Isnin", en: "Monday" },
+      { key: "2", zh: "星期二", ms: "Selasa", en: "Tuesday" },
+      { key: "3", zh: "星期三", ms: "Rabu", en: "Wednesday" },
+      { key: "4", zh: "星期四", ms: "Khamis", en: "Thursday" },
+      { key: "5", zh: "星期五", ms: "Jumaat", en: "Friday" }
+    ];
+
     const I18N = {
       zh: {
         portalTitle: "教师端",
@@ -474,13 +522,14 @@
         accountLabel: "Gmail / 老师编号 / 登录账号",
         passwordLabel: "密码",
         signIn: "登录",
+        logout: "退出",
         firstLoginHint: "首次登录：请设置你的新密码（至少 6 位）",
         newPassLabel: "设置新密码",
         confirmPassLabel: "确认新密码",
         savePassword: "保存并进入 Dashboard",
         invalidCreds: "账号或密码错误，请核对 Firestore 中的 email / code / activePassword。",
         inactiveAcct: "该教师账号已停用，请联系柜台。",
-        fsReadErr: "无法读取 Firestore 教师资料，请检查规则或网络。",
+        fsReadErr: "无法读取 Firestore 资料，请检查规则或网络。",
         passMismatch: "两次输入的新密码不一致。",
         modHomework: "作业批改与 PDF",
         modHomeworkSub: "评分、备注与 Telegram 发送",
@@ -490,11 +539,13 @@
         modExamsSub: "按学校/年级带出名单与统计",
         modWheel: "课堂抽人轮盘",
         modWheelSub: "按年级抽选回答问题",
-        timetableTitle: "上课时间表",
+        timetableTitle: "我的上课时间表（周一至五）",
         rosterTitle: "学生名单（按年级抽屉）",
-        noSchedule: "暂无排课记录。",
+        noSchedule: "暂无分配给你的排课记录。",
         noStudents: "暂无学生记录。",
         unassignedLevel: "未分年级",
+        roomPrefix: "科室",
+        levelPrefix: "年级",
         colNo: "#",
         colName: "姓名",
         colDob: "生日 (yyyymmdd)",
@@ -510,13 +561,14 @@
         accountLabel: "Gmail / ID Guru / Akaun",
         passwordLabel: "Kata Laluan",
         signIn: "Log Masuk",
+        logout: "Keluar",
         firstLoginHint: "Log masuk pertama: tetapkan kata laluan baharu (min. 6 aksara)",
         newPassLabel: "Kata Laluan Baharu",
         confirmPassLabel: "Sahkan Kata Laluan Baharu",
         savePassword: "Simpan & Masuk Dashboard",
         invalidCreds: "Maklumat log masuk tidak sah. Semak e-mel, ID atau kata laluan di Firestore.",
         inactiveAcct: "Akaun guru ini tidak aktif. Hubungi kaunter.",
-        fsReadErr: "Gagal membaca data guru dari Firestore. Semak peraturan atau sambungan.",
+        fsReadErr: "Gagal membaca data dari Firestore. Semak peraturan atau sambungan.",
         passMismatch: "Kata laluan baharu tidak sepadan.",
         modHomework: "Tugasan & PDF",
         modHomeworkSub: "Semak, markah & Telegram",
@@ -526,11 +578,13 @@
         modExamsSub: "Senarai automatik & statistik",
         modWheel: "Roda Cabutan",
         modWheelSub: "Pilih pelajar untuk menjawab",
-        timetableTitle: "Jadual Waktu",
+        timetableTitle: "Jadual Saya (Isnin-Jumaat)",
         rosterTitle: "Senarai Pelajar (Mengikut Tahun)",
-        noSchedule: "Tiada jadual lagi.",
+        noSchedule: "Tiada jadual diberikan kepada anda.",
         noStudents: "Tiada rekod pelajar.",
         unassignedLevel: "Tiada Tahun",
+        roomPrefix: "Bilik",
+        levelPrefix: "Tahun",
         colNo: "#",
         colName: "Nama",
         colDob: "Tarikh Lahir (yyyymmdd)",
@@ -546,13 +600,14 @@
         accountLabel: "Gmail / Teacher ID / Account",
         passwordLabel: "Password",
         signIn: "Sign In",
+        logout: "Logout",
         firstLoginHint: "First login: set your new password (min. 6 chars)",
         newPassLabel: "Set New Password",
         confirmPassLabel: "Confirm New Password",
         savePassword: "Save & Enter Dashboard",
         invalidCreds: "Invalid credentials. Check email, ID, or activePassword in Firestore.",
         inactiveAcct: "This teacher account is inactive. Contact front desk.",
-        fsReadErr: "Cannot read teachers from Firestore. Check rules or network.",
+        fsReadErr: "Cannot read Firestore data. Check rules or network.",
         passMismatch: "Passwords do not match.",
         modHomework: "Homework & PDF",
         modHomeworkSub: "Grade, score & Telegram",
@@ -562,11 +617,13 @@
         modExamsSub: "Auto roster & stats",
         modWheel: "Lucky Wheel",
         modWheelSub: "Classroom Q&A picker",
-        timetableTitle: "Timetable",
+        timetableTitle: "My Timetable (Mon-Fri)",
         rosterTitle: "Students by Level",
-        noSchedule: "No timetable entries yet.",
+        noSchedule: "No timetable slots assigned yet.",
         noStudents: "No students yet.",
         unassignedLevel: "Unassigned",
+        roomPrefix: "Room",
+        levelPrefix: "Level",
         colNo: "#",
         colName: "Name",
         colDob: "DOB (yyyymmdd)",
@@ -593,10 +650,15 @@
     }
 
     let currentLang = detectLang();
+    let currentTeacher = null;
     let pendingTeacher = null;
+    let cachedTimetables = [];
     let cachedStudents = [];
     let openLevels = new Set();
+    let unsubs = [];
+
     const t = (k) => I18N[currentLang]?.[k] ?? I18N.en[k] ?? k;
+    const dayLabel = (k) => DAYS.find((d) => d.key === String(k))?.[currentLang] || String(k || "-");
 
     function escapeHtml(s) {
       return String(s ?? "")
@@ -617,6 +679,58 @@
         if (v === "f" || v === "female" || v === "女") return "Perempuan";
       }
       return g;
+    }
+
+    function belongsToTeacher(slot, teacher) {
+      if (!teacher) return false;
+      if (slot.teacherId && slot.teacherId === teacher.id) return true;
+      const tNames = [teacher.name, teacher.code, teacher.email]
+        .filter(Boolean)
+        .map((x) => String(x).trim().toLowerCase());
+      const slotName = String(slot.teacherName || "").trim().toLowerCase();
+      return Boolean(slotName && tNames.includes(slotName));
+    }
+
+    function renderTimetable() {
+      const el = document.getElementById("scheduleList");
+      const mine = cachedTimetables
+        .filter((s) => belongsToTeacher(s, currentTeacher))
+        .sort((a, b) =>
+          String(a.dayOfWeek || "").localeCompare(String(b.dayOfWeek || "")) ||
+          String(a.startTime || "").localeCompare(String(b.startTime || ""))
+        );
+
+      if (!mine.length) {
+        el.innerHTML = `<div>${escapeHtml(t("noSchedule"))}</div>`;
+        return;
+      }
+
+      const byDay = new Map(DAYS.map((d) => [d.key, []]));
+      for (const slot of mine) {
+        const key = String(slot.dayOfWeek || "1");
+        if (!byDay.has(key)) byDay.set(key, []);
+        byDay.get(key).push(slot);
+      }
+
+      el.innerHTML = [...byDay.entries()]
+        .filter(([, list]) => list.length > 0)
+        .map(([dayKey, list]) => `
+          <div class="day-block">
+            <div class="day-title">${escapeHtml(dayLabel(dayKey))}</div>
+            ${list.map((s) => `
+              <div class="slot-row">
+                <div style="min-width:0;">
+                  <div style="font-weight:700;">${escapeHtml(s.subject || "-")}</div>
+                  <div class="slot-sub">
+                    ${escapeHtml(t("roomPrefix"))}: <strong>${escapeHtml(s.room || "-")}</strong>
+                    ${s.level ? ` · ${escapeHtml(t("levelPrefix"))}: ${escapeHtml(s.level)}` : ""}
+                  </div>
+                </div>
+                <span class="slot-time tabular">${escapeHtml(s.startTime || "")} - ${escapeHtml(s.endTime || "")}</span>
+              </div>
+            `).join("")}
+          </div>
+        `).join("");
     }
 
     function renderStudentDrawers() {
@@ -696,6 +810,7 @@
         btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
       });
       if (!document.getElementById("dashView").classList.contains("hidden")) {
+        renderTimetable();
         renderStudentDrawers();
       }
       lucide.createIcons();
@@ -713,7 +828,23 @@
       });
     }
 
-    async function loadDashboard(teacher) {
+    function subscribeRealtime() {
+      unsubs.forEach((fn) => fn());
+      unsubs = [];
+
+      unsubs.push(onSnapshot(collection(db, "timetables"), (snap) => {
+        cachedTimetables = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderTimetable();
+      }, (err) => console.error("Timetables listener error:", err)));
+
+      unsubs.push(onSnapshot(collection(db, "students"), (snap) => {
+        cachedStudents = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderStudentDrawers();
+      }, (err) => console.error("Students listener error:", err)));
+    }
+
+    function loadDashboard(teacher) {
+      currentTeacher = teacher;
       pendingTeacher = null;
       sessionStorage.setItem(SESSION_KEY, JSON.stringify({
         id: teacher.id,
@@ -729,30 +860,26 @@
       document.getElementById("teacherMeta").textContent =
         [teacher.email, teacher.subjects].filter(Boolean).join(" · ");
 
-      try {
-        const [schedSnap, stuSnap] = await Promise.all([
-          getDocs(query(collection(db, "schedules"), where("teacherId", "==", teacher.id))),
-          getDocs(collection(db, "students"))
-        ]);
-
-        const scheds = schedSnap.docs.map((d) => d.data());
-        document.getElementById("scheduleList").innerHTML = scheds.length
-          ? scheds.map((s) => `
-              <div class="row-item">
-                <span><strong>${escapeHtml(s.dayOfWeek || "")}</strong> ${escapeHtml(s.timeSlot || "")}</span>
-                <span>${escapeHtml(s.level || "")} ${escapeHtml(s.subject || "")}</span>
-              </div>
-            `).join("")
-          : `<div>${escapeHtml(t("noSchedule"))}</div>`;
-
-        cachedStudents = stuSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderStudentDrawers();
-      } catch (err) {
-        console.error(err);
-      }
-
+      subscribeRealtime();
       applyLang(currentLang);
     }
+
+    function logout() {
+      unsubs.forEach((fn) => fn());
+      unsubs = [];
+      currentTeacher = null;
+      pendingTeacher = null;
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById("dashView").classList.add("hidden");
+      document.getElementById("authGate").classList.remove("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+      document.getElementById("setupPassForm").classList.add("hidden");
+      document.getElementById("loginPass").value = "";
+      document.getElementById("authErr").textContent = "";
+      applyLang(currentLang);
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", logout);
 
     document.getElementById("studentDrawers").addEventListener("click", (e) => {
       const btn = e.target.closest(".drawer-trigger");
@@ -799,7 +926,7 @@
           document.getElementById("authHint").textContent = t("firstLoginHint");
           return;
         }
-        await loadDashboard(match);
+        loadDashboard(match);
       } catch (err) {
         console.error("Login error:", err);
         errEl.textContent = t("fsReadErr");
@@ -831,7 +958,7 @@
         });
         pendingTeacher.activePassword = p1;
         pendingTeacher.mustChangePassword = false;
-        await loadDashboard(pendingTeacher);
+        loadDashboard(pendingTeacher);
       } catch (err) {
         console.error("Password update error:", err);
         errEl.textContent = t("fsReadErr");
@@ -849,7 +976,7 @@
         const snap = await getDocs(collection(db, "teachers"));
         const found = snap.docs.map((d) => ({ id: d.id, ...d.data() })).find((x) => x.id === parsed.id);
         if (found && found.status !== "inactive" && found.mustChangePassword === false) {
-          await loadDashboard(found);
+          loadDashboard(found);
         }
       } catch {
         sessionStorage.removeItem(SESSION_KEY);
