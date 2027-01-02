@@ -10,6 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    (function () {
+      const mode = localStorage.getItem("pa_theme_v1") || "system";
+      const dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -24,6 +31,20 @@
       --danger: #dc2626;
       --radius: 16px;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -50,7 +71,7 @@
       display: grid;
       place-items: center;
       padding: 18px;
-      background: radial-gradient(circle at top right, #dbeafe 0%, transparent 45%), var(--bg);
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.16) 0%, transparent 45%), var(--bg);
     }
 
     .auth-card {
@@ -74,34 +95,6 @@
       background: var(--surface-2);
     }
 
-    .lang-group {
-      display: inline-flex;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-2);
-      padding: 2px;
-      gap: 2px;
-    }
-
-    .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .lang-btn[aria-pressed="true"] {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    }
-
     .field { margin-bottom: 12px; min-width: 0; }
     .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
     .input {
@@ -114,10 +107,11 @@
       font-family: inherit;
       outline: none;
       background: var(--surface);
+      color: var(--text);
     }
     .input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
     }
 
     .btn {
@@ -137,23 +131,6 @@
     }
     .btn:hover { background: var(--primary-hover); }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-
-    .btn-ghost {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .btn-ghost:hover { background: var(--surface-2); }
 
     .err-text { color: var(--danger); font-size: 13px; margin-top: 8px; min-height: 18px; }
 
@@ -177,7 +154,6 @@
       margin-bottom: 16px;
       min-width: 0;
     }
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .grid-4 {
       display: grid;
@@ -305,7 +281,7 @@
     .roster-table th {
       font-size: 11.5px;
       color: var(--muted);
-      background: #fafcff;
+      background: var(--surface-2);
     }
     .chevron { transition: transform 0.18s ease; }
     .drawer-trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
@@ -346,8 +322,6 @@
     @media (max-width: 720px) {
       .grid-4, .grid-2 { grid-template-columns: minmax(0, 1fr); }
       .shell { padding: 12px 12px 92px; }
-      .topbar { flex-wrap: wrap; }
-      .topbar-right { width: 100%; justify-content: flex-end; }
     }
   </style>
 </head>
@@ -355,18 +329,11 @@
   <!-- Login / First-time Password Setup -->
   <section id="authGate" class="auth-wrap" aria-label="Teacher Authentication">
     <div class="auth-card">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;">
-        <div class="brand">
-          <img src="icon.png" alt="Center Icon" />
-          <div style="min-width:0;">
-            <div style="font-weight:700;" data-i18n="portalTitle">Teacher Portal</div>
-            <div id="authHint" style="font-size:12px;color:var(--muted);" data-i18n="authHint">Sign in with Gmail/ID & password</div>
-          </div>
-        </div>
-        <div class="lang-group" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-          <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <div class="brand" style="margin-bottom:16px;">
+        <img src="icon.png" alt="Center Icon" />
+        <div style="min-width:0;">
+          <div style="font-weight:700;" data-i18n="portalTitle">Teacher Portal</div>
+          <div id="authHint" style="font-size:12px;color:var(--muted);" data-i18n="authHint">Sign in with Gmail/ID & password</div>
         </div>
       </div>
 
@@ -413,17 +380,6 @@
           <div id="teacherName" style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Teacher</div>
           <div id="teacherMeta" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
         </div>
-      </div>
-      <div class="topbar-right">
-        <div class="lang-group" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-          <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-        <button type="button" id="logoutBtn" class="btn-ghost">
-          <i data-lucide="log-out" style="width:14px;height:14px;"></i>
-          <span data-i18n="logout">Logout</span>
-        </button>
       </div>
     </header>
 
@@ -474,7 +430,7 @@
         <i data-lucide="home" style="width:16px;height:16px;"></i>
         <span data-i18n="navHome">Home</span>
       </a>
-      <a class="nav-btn" href="teacher/settings.html">
+      <a id="settingsNavLink" class="nav-btn" href="teacher/settings.html">
         <i data-lucide="settings" style="width:16px;height:16px;"></i>
         <span data-i18n="navSettings">Settings</span>
       </a>
@@ -522,7 +478,6 @@
         accountLabel: "Gmail / 老师编号 / 登录账号",
         passwordLabel: "密码",
         signIn: "登录",
-        logout: "退出",
         firstLoginHint: "首次登录：请设置你的新密码（至少 6 位）",
         newPassLabel: "设置新密码",
         confirmPassLabel: "确认新密码",
@@ -561,7 +516,6 @@
         accountLabel: "Gmail / ID Guru / Akaun",
         passwordLabel: "Kata Laluan",
         signIn: "Log Masuk",
-        logout: "Keluar",
         firstLoginHint: "Log masuk pertama: tetapkan kata laluan baharu (min. 6 aksara)",
         newPassLabel: "Kata Laluan Baharu",
         confirmPassLabel: "Sahkan Kata Laluan Baharu",
@@ -600,7 +554,6 @@
         accountLabel: "Gmail / Teacher ID / Account",
         passwordLabel: "Password",
         signIn: "Sign In",
-        logout: "Logout",
         firstLoginHint: "First login: set your new password (min. 6 chars)",
         newPassLabel: "Set New Password",
         confirmPassLabel: "Confirm New Password",
@@ -806,9 +759,6 @@
         if (key === "authHint" && pendingTeacher) return;
         el.textContent = t(key);
       });
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
-      });
       if (!document.getElementById("dashView").classList.contains("hidden")) {
         renderTimetable();
         renderStudentDrawers();
@@ -854,6 +804,11 @@
         subjects: teacher.subjects || ""
       }));
 
+      const settingsLink = document.getElementById("settingsNavLink");
+      if (settingsLink) {
+        settingsLink.href = `teacher/settings.html?id=${encodeURIComponent(teacher.id)}`;
+      }
+
       document.getElementById("authGate").classList.add("hidden");
       document.getElementById("dashView").classList.remove("hidden");
       document.getElementById("teacherName").textContent = teacher.name || teacher.code || teacher.email;
@@ -864,23 +819,6 @@
       applyLang(currentLang);
     }
 
-    function logout() {
-      unsubs.forEach((fn) => fn());
-      unsubs = [];
-      currentTeacher = null;
-      pendingTeacher = null;
-      sessionStorage.removeItem(SESSION_KEY);
-      document.getElementById("dashView").classList.add("hidden");
-      document.getElementById("authGate").classList.remove("hidden");
-      document.getElementById("loginForm").classList.remove("hidden");
-      document.getElementById("setupPassForm").classList.add("hidden");
-      document.getElementById("loginPass").value = "";
-      document.getElementById("authErr").textContent = "";
-      applyLang(currentLang);
-    }
-
-    document.getElementById("logoutBtn").addEventListener("click", logout);
-
     document.getElementById("studentDrawers").addEventListener("click", (e) => {
       const btn = e.target.closest(".drawer-trigger");
       if (!btn) return;
@@ -890,10 +828,6 @@
       if (openLevels.has(lvl)) openLevels.delete(lvl);
       else openLevels.add(lvl);
       renderStudentDrawers();
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
     });
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
