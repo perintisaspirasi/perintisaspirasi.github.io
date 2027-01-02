@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | Teacher Portal</title>
+  <link rel="icon" type="image/png" href="../icon.png" />
+  <link rel="apple-touch-icon" href="../icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // 提前应用主题，防止首屏闪烁
+    (function () {
+      const mode = localStorage.getItem("pa_theme_v1") || "system";
+      const dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 96px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .info-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .info-label { color: var(--muted); flex-shrink: 0; }
+    .info-val { font-weight: 600; text-align: right; word-break: break-all; }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -6px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .msg {
+      font-size: 13px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .msg.err { color: var(--danger); }
+    .msg.ok { color: var(--success); }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      gap: 8px;
+      z-index: 30;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icon.png" alt="Center Icon" />
+        <div style="min-width:0;">
+          <div style="font-weight:700;" data-i18n="pageTitle">Settings</div>
+          <div id="headerSub" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">-</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 未登录提示 -->
+    <section id="noSessionCard" class="card hidden">
+      <p style="margin:0 0 12px;font-size:14px;color:var(--danger);" data-i18n="noSessionMsg">No active teacher session found. Please sign in first.</p>
+      <a class="btn" href="../teacher.html" style="text-decoration:none;">
+        <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+        <span data-i18n="backToLogin">Go to Teacher Login</span>
+      </a>
+    </section>
+
+    <div id="settingsContent" class="hidden">
+      <!-- 1. 当前账号信息（只读） -->
+      <section class="card">
+        <h2 class="card-title">
+          <i data-lucide="user-circle-2" style="width:18px;height:18px;color:var(--primary);"></i>
+          <span data-i18n="secProfile">Current Account</span>
+        </h2>
+        <div class="info-row">
+          <span class="info-label" data-i18n="lblName">Name</span>
+          <span class="info-val" id="profName">-</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" data-i18n="lblCode">Teacher ID</span>
+          <span class="info-val tabular" id="profCode">-</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" data-i18n="lblEmail">Email</span>
+          <span class="info-val" id="profEmail">-</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label" data-i18n="lblSubjects">Subjects</span>
+          <span class="info-val" id="profSubjects">-</span>
+        </div>
+      </section>
+
+      <!-- 2. 外观与语言 -->
+      <section class="card">
+        <h2 class="card-title">
+          <i data-lucide="palette" style="width:18px;height:18px;color:var(--primary);"></i>
+          <span data-i18n="secAppearance">Appearance & Language</span>
+        </h2>
+
+        <div class="field">
+          <label data-i18n="lblLanguage">Language</label>
+          <div class="seg-group" role="group" aria-label="Language">
+            <button type="button" class="seg-btn lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+            <button type="button" class="seg-btn lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+            <button type="button" class="seg-btn lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label data-i18n="lblTheme">Theme</label>
+          <div class="seg-group" role="group" aria-label="Theme">
+            <button type="button" class="seg-btn theme-btn" data-theme="system" aria-pressed="false">
+              <i data-lucide="monitor" style="width:14px;height:14px;"></i>
+              <span data-i18n="themeSystem">System</span>
+            </button>
+            <button type="button" class="seg-btn theme-btn" data-theme="light" aria-pressed="false">
+              <i data-lucide="sun" style="width:14px;height:14px;"></i>
+              <span data-i18n="themeLight">Light</span>
+            </button>
+            <button type="button" class="seg-btn theme-btn" data-theme="dark" aria-pressed="false">
+              <i data-lucide="moon" style="width:14px;height:14px;"></i>
+              <span data-i18n="themeDark">Dark</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 修改手机号 -->
+      <section class="card">
+        <h2 class="card-title">
+          <i data-lucide="phone" style="width:18px;height:18px;color:var(--primary);"></i>
+          <span data-i18n="secPhone">Phone Number</span>
+        </h2>
+        <form id="phoneForm">
+          <div class="field">
+            <label for="phoneInput" data-i18n="lblPhone">Mobile Number</label>
+            <input id="phoneInput" class="input tabular" type="tel" placeholder="012-3456789" required />
+          </div>
+          <button id="phoneBtn" class="btn" type="submit">
+            <i data-lucide="save" style="width:16px;height:16px;"></i>
+            <span data-i18n="btnSavePhone">Update Phone</span>
+          </button>
+          <div id="phoneMsg" class="msg" role="status"></div>
+        </form>
+      </section>
+
+      <!-- 4. 修改密码（强制校验当前账号邮箱） -->
+      <section class="card">
+        <h2 class="card-title">
+          <i data-lucide="key-round" style="width:18px;height:18px;color:var(--primary);"></i>
+          <span data-i18n="secPassword">Change Password</span>
+        </h2>
+        <p class="hint" data-i18n="pwdVerifyHint">For security, enter the exact email of this account and your current password.</p>
+        <form id="passForm">
+          <div class="field">
+            <label for="verifyEmail" data-i18n="lblVerifyEmail">Confirm Account Email</label>
+            <input id="verifyEmail" class="input" type="email" autocomplete="email" placeholder="teacher@gmail.com" required />
+          </div>
+          <div class="field">
+            <label for="currPass" data-i18n="lblCurrPass">Current Password</label>
+            <input id="currPass" class="input" type="password" autocomplete="current-password" required />
+          </div>
+          <div class="field">
+            <label for="newPass" data-i18n="lblNewPass">New Password (min. 6 chars)</label>
+            <input id="newPass" class="input" type="password" minlength="6" autocomplete="new-password" required />
+          </div>
+          <div class="field">
+            <label for="confirmPass" data-i18n="lblConfirmPass">Confirm New Password</label>
+            <input id="confirmPass" class="input" type="password" minlength="6" autocomplete="new-password" required />
+          </div>
+          <button id="passBtn" class="btn" type="submit">
+            <i data-lucide="shield-check" style="width:16px;height:16px;"></i>
+            <span data-i18n="btnSavePass">Update Password</span>
+          </button>
+          <div id="passMsg" class="msg" role="status"></div>
+        </form>
+      </section>
+
+      <!-- 5. 退出登录 -->
+      <section class="card">
+        <button id="logoutBtn" type="button" class="btn btn-danger">
+          <i data-lucide="log-out" style="width:16px;height:16px;"></i>
+          <span data-i18n="btnLogout">Sign Out</span>
+        </button>
+      </section>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <a class="nav-btn" href="../teacher.html">
+        <i data-lucide="home" style="width:16px;height:16px;"></i>
+        <span data-i18n="navHome">Home</span>
+      </a>
+      <a class="nav-btn active" href="settings.html">
+        <i data-lucide="settings" style="width:16px;height:16px;"></i>
+        <span data-i18n="navSettings">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCkfEdLDlHW7DvGxLpbDY7Us2nb3j7oTjQ",
+      authDomain: "perintisaspirasi.firebaseapp.com",
+      projectId: "perintisaspirasi",
+      storageBucket: "perintisaspirasi.firebasestorage.app",
+      messagingSenderId: "293094185092",
+      appId: "1:293094185092:web:ac2b5712db54480c3ccad1",
+      measurementId: "G-9ZSWKEZJVT"
+    };
+
+    const db = getFirestore(initializeApp(firebaseConfig));
+    const SESSION_KEY = "pa_teacher_session_v1";
+    const LANG_KEY = "pa_admin_lang_v1";
+    const THEME_KEY = "pa_theme_v1";
+
+    const I18N = {
+      zh: {
+        pageTitle: "设置",
+        noSessionMsg: "未检测到当前登录的教师账号，请先从首页登录。",
+        backToLogin: "返回教师登录",
+        secProfile: "当前账号信息",
+        lblName: "姓名",
+        lblCode: "老师编号",
+        lblEmail: "绑定邮箱",
+        lblSubjects: "任教科目",
+        secAppearance: "外观与语言",
+        lblLanguage: "界面语言",
+        lblTheme: "显示主题",
+        themeSystem: "跟随系统",
+        themeLight: "浅色",
+        themeDark: "深色",
+        secPhone: "修改手机号",
+        lblPhone: "手机号码",
+        btnSavePhone: "保存手机号",
+        phoneSaved: "手机号已更新。",
+        secPassword: "修改密码",
+        pwdVerifyHint: "为确保安全，必须输入与当前账号一致的邮箱及当前密码才能修改。",
+        lblVerifyEmail: "确认当前账号邮箱",
+        lblCurrPass: "当前密码",
+        lblNewPass: "新密码（至少 6 位）",
+        lblConfirmPass: "确认新密码",
+        btnSavePass: "更新密码",
+        errNoEmailOnAcct: "该账号尚未绑定邮箱，请联系管理员在后台补齐邮箱后再改密码。",
+        errEmailMismatch: "输入的邮箱与当前登录账号的邮箱不一致。",
+        errCurrPassWrong: "当前密码不正确。",
+        errPassMismatch: "两次输入的新密码不一致。",
+        passSaved: "密码已更新成功，下次请使用新密码登录。",
+        errFs: "操作失败，请检查网络或 Firestore 权限。",
+        btnLogout: "退出登录",
+        confirmLogout: "确定要退出当前教师账号吗？",
+        navHome: "首页",
+        navSettings: "设置"
+      },
+      ms: {
+        pageTitle: "Tetapan",
+        noSessionMsg: "Tiada sesi guru aktif. Sila log masuk dahulu.",
+        backToLogin: "Kembali ke Log Masuk Guru",
+        secProfile: "Akaun Semasa",
+        lblName: "Nama",
+        lblCode: "ID Guru",
+        lblEmail: "E-mel",
+        lblSubjects: "Subjek",
+        secAppearance: "Paparan & Bahasa",
+        lblLanguage: "Bahasa",
+        lblTheme: "Tema",
+        themeSystem: "Sistem",
+        themeLight: "Cerah",
+        themeDark: "Gelap",
+        secPhone: "No. Telefon",
+        lblPhone: "Nombor Telefon",
+        btnSavePhone: "Kemaskini Telefon",
+        phoneSaved: "Nombor telefon dikemaskini.",
+        secPassword: "Tukar Kata Laluan",
+        pwdVerifyHint: "Untuk keselamatan, masukkan e-mel akaun ini dan kata laluan semasa anda.",
+        lblVerifyEmail: "Sahkan E-mel Akaun",
+        lblCurrPass: "Kata Laluan Semasa",
+        lblNewPass: "Kata Laluan Baharu (min. 6 aksara)",
+        lblConfirmPass: "Sahkan Kata Laluan Baharu",
+        btnSavePass: "Kemaskini Kata Laluan",
+        errNoEmailOnAcct: "Akaun ini tiada e-mel berdaftar. Hubungi admin.",
+        errEmailMismatch: "E-mel tidak sepadan dengan akaun semasa.",
+        errCurrPassWrong: "Kata laluan semasa tidak tepat.",
+        errPassMismatch: "Kata laluan baharu tidak sepadan.",
+        passSaved: "Kata laluan berjaya dikemaskini.",
+        errFs: "Gagal mengemaskini. Semak sambungan atau peraturan Firestore.",
+        btnLogout: "Log Keluar",
+        confirmLogout: "Pasti mahu log keluar dari akaun guru ini?",
+        navHome: "Utama",
+        navSettings: "Tetapan"
+      },
+      en: {
+        pageTitle: "Settings",
+        noSessionMsg: "No active teacher session found. Please sign in first.",
+        backToLogin: "Go to Teacher Login",
+        secProfile: "Current Account",
+        lblName: "Name",
+        lblCode: "Teacher ID",
+        lblEmail: "Email",
+        lblSubjects: "Subjects",
+        secAppearance: "Appearance & Language",
+        lblLanguage: "Language",
+        lblTheme: "Theme",
+        themeSystem: "System",
+        themeLight: "Light",
+        themeDark: "Dark",
+        secPhone: "Phone Number",
+        lblPhone: "Mobile Number",
+        btnSavePhone: "Update Phone",
+        phoneSaved: "Phone number updated.",
+        secPassword: "Change Password",
+        pwdVerifyHint: "For security, enter the exact email of this account and your current password.",
+        lblVerifyEmail: "Confirm Account Email",
+        lblCurrPass: "Current Password",
+        lblNewPass: "New Password (min. 6 chars)",
+        lblConfirmPass: "Confirm New Password",
+        btnSavePass: "Update Password",
+        errNoEmailOnAcct: "No email is linked to this account. Contact admin first.",
+        errEmailMismatch: "Entered email does not match the current account.",
+        errCurrPassWrong: "Current password is incorrect.",
+        errPassMismatch: "New passwords do not match.",
+        passSaved: "Password updated successfully.",
+        errFs: "Update failed. Check network or Firestore rules.",
+        btnLogout: "Sign Out",
+        confirmLogout: "Are you sure you want to sign out?",
+        navHome: "Home",
+        navSettings: "Settings"
+      }
+    };
+
+    function detectLang() {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved && I18N[saved]) return saved;
+      const list = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+      for (const raw of list) {
+        const tag = String(raw).toLowerCase();
+        if (tag.startsWith("zh")) return "zh";
+        if (tag.startsWith("ms") || tag.startsWith("bm") || tag.startsWith("my")) return "ms";
+      }
+      return "en";
+    }
+
+    let currentLang = detectLang();
+    let currentTeacher = null;
+    const t = (k) => I18N[currentLang]?.[k] ?? I18N.en[k] ?? k;
+
+    function applyTheme(mode) {
+      const m = ["system", "light", "dark"].includes(mode) ? mode : "system";
+      localStorage.setItem(THEME_KEY, m);
+      const isDark = m === "dark" || (m === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (isDark) document.documentElement.setAttribute("data-theme", "dark");
+      else document.documentElement.removeAttribute("data-theme");
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.theme === m));
+      });
+    }
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      localStorage.setItem(LANG_KEY, currentLang);
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang === "ms" ? "ms-MY" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
+      });
+      lucide.createIcons();
+    }
+
+    function setMsg(id, text, isErr) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = "msg " + (text ? (isErr ? "err" : "ok") : "");
+    }
+
+    async function initTeacher() {
+      let teacherId = null;
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (raw) {
+        try { teacherId = JSON.parse(raw).id; } catch {}
+      }
+      if (!teacherId) {
+        const params = new URLSearchParams(window.location.search);
+        teacherId = params.get("id");
+      }
+
+      if (!teacherId) {
+        document.getElementById("noSessionCard").classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const snap = await getDoc(doc(db, "teachers", teacherId));
+        if (!snap.exists()) {
+          document.getElementById("noSessionCard").classList.remove("hidden");
+          return;
+        }
+        currentTeacher = { id: snap.id, ...snap.data() };
+        document.getElementById("settingsContent").classList.remove("hidden");
+        document.getElementById("headerSub").textContent = currentTeacher.name || currentTeacher.code || currentTeacher.email || "-";
+        document.getElementById("profName").textContent = currentTeacher.name || "-";
+        document.getElementById("profCode").textContent = currentTeacher.code || "-";
+        document.getElementById("profEmail").textContent = currentTeacher.email || "-";
+        document.getElementById("profSubjects").textContent = currentTeacher.subjects || "-";
+        document.getElementById("phoneInput").value = currentTeacher.phone || "";
+      } catch (err) {
+        console.error(err);
+        document.getElementById("noSessionCard").classList.remove("hidden");
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+
+    document.getElementById("phoneForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentTeacher) return;
+      const btn = document.getElementById("phoneBtn");
+      const phone = document.getElementById("phoneInput").value.trim();
+      btn.disabled = true;
+      setMsg("phoneMsg", "", false);
+      try {
+        await updateDoc(doc(db, "teachers", currentTeacher.id), {
+          phone,
+          updatedAt: serverTimestamp()
+        });
+        currentTeacher.phone = phone;
+        setMsg("phoneMsg", t("phoneSaved"), false);
+      } catch (err) {
+        console.error(err);
+        setMsg("phoneMsg", t("errFs"), true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("passForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentTeacher) return;
+      setMsg("passMsg", "", false);
+
+      const acctEmail = String(currentTeacher.email || "").trim().toLowerCase();
+      const inputEmail = document.getElementById("verifyEmail").value.trim().toLowerCase();
+      const currPass = document.getElementById("currPass").value.trim();
+      const newPass = document.getElementById("newPass").value.trim();
+      const confirmPass = document.getElementById("confirmPass").value.trim();
+      const storedPass = String(currentTeacher.activePassword ?? currentTeacher.initialPassword ?? currentTeacher.password ?? "").trim();
+
+      if (!acctEmail) {
+        setMsg("passMsg", t("errNoEmailOnAcct"), true);
+        return;
+      }
+      if (inputEmail !== acctEmail) {
+        setMsg("passMsg", t("errEmailMismatch"), true);
+        return;
+      }
+      if (currPass !== storedPass) {
+        setMsg("passMsg", t("errCurrPassWrong"), true);
+        return;
+      }
+      if (newPass !== confirmPass) {
+        setMsg("passMsg", t("errPassMismatch"), true);
+        return;
+      }
+
+      const btn = document.getElementById("passBtn");
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, "teachers", currentTeacher.id), {
+          activePassword: newPass,
+          mustChangePassword: false,
+          passwordUpdatedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        currentTeacher.activePassword = newPass;
+        e.target.reset();
+        setMsg("passMsg", t("passSaved"), false);
+      } catch (err) {
+        console.error(err);
+        setMsg("passMsg", t("errFs"), true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (!confirm(t("confirmLogout"))) return;
+      sessionStorage.removeItem(SESSION_KEY);
+      window.location.href = "../teacher.html";
+    });
+
+    applyTheme(localStorage.getItem(THEME_KEY) || "system");
+    applyLang(currentLang);
+    await initTeacher();
+  </script>
+</body>
+</html>
