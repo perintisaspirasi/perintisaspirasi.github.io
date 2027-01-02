@@ -72,506 +72,228 @@
       box-shadow: var(--shadow);
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-row img {
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
-      border-radius: 11px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      width: 40px; height: 40px; flex: 0 0 40px;
+      border-radius: 11px; object-fit: cover;
+      border: 1px solid var(--border); background: var(--surface-2);
     }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.25;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .brand-title { font-size: 15px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .brand-sub { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .lang-group {
-      display: inline-flex;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-2);
-      padding: 2px;
-      gap: 2px;
+      display: inline-flex; flex-shrink: 0;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface-2); padding: 2px; gap: 2px;
     }
-
     .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 6px 9px;
+      border-radius: 8px; cursor: pointer; white-space: nowrap;
     }
-
     .lang-btn[aria-pressed="true"] {
-      background: var(--surface);
-      color: var(--text);
+      background: var(--surface); color: var(--text);
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
 
     .field { margin-bottom: 12px; min-width: 0; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
 
     .input, .select, .textarea {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%; max-width: 100%; min-width: 0;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit;
+      outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
     .input:focus, .select:focus, .textarea:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: 1px solid transparent; border-radius: 10px; padding: 10px 14px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
-
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-secondary:hover { background: var(--surface-2); }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #fecaca;
-    }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
     .btn-danger:hover { background: #fee2e2; }
-
     .btn-sm { padding: 7px 10px; font-size: 12.5px; border-radius: 8px; }
     .btn-icon { width: 34px; height: 34px; padding: 0; }
 
-    .error-text {
-      color: var(--danger);
-      font-size: 13px;
-      margin-top: 8px;
-      min-height: 18px;
-    }
+    .error-text { color: var(--danger); font-size: 13px; margin-top: 8px; min-height: 18px; }
 
     /* App Layout */
     .app-shell {
-      min-height: 100dvh;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: clip;
+      min-height: 100dvh; width: 100%; max-width: 100%; overflow-x: clip;
       display: grid;
       grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
       grid-template-rows: var(--nav-h) minmax(0, 1fr);
-      grid-template-areas:
-        "sidebar topbar"
-        "sidebar main";
+      grid-template-areas: "sidebar topbar" "sidebar main";
     }
 
     .sidebar {
-      grid-area: sidebar;
-      min-width: 0;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      padding: 16px 12px;
-      position: sticky;
-      top: 0;
-      height: 100dvh;
+      grid-area: sidebar; min-width: 0; background: var(--surface);
+      border-right: 1px solid var(--border); display: flex; flex-direction: column;
+      padding: 16px 12px; position: sticky; top: 0; height: 100dvh;
     }
-
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-top: 16px;
-    }
-
+    .nav-list { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; }
     .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 11px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: left;
+      display: flex; align-items: center; gap: 10px; width: 100%; border: 0;
+      background: transparent; color: var(--muted); font-size: 14px; font-weight: 600;
+      padding: 11px 12px; border-radius: 10px; cursor: pointer; text-align: left;
     }
-
     .nav-item:hover { background: var(--surface-2); color: var(--text); }
     .nav-item.active { background: var(--primary-soft); color: var(--primary); }
 
     .sidebar-foot {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--success);
-      display: inline-block;
-      margin-right: 6px;
-    }
+    .status-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--success); display: inline-block; margin-right: 6px; }
 
     .topbar {
-      grid-area: topbar;
-      min-width: 0;
-      width: 100%;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      height: var(--nav-h);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      grid-area: topbar; min-width: 0; width: 100%; background: var(--surface);
+      border-bottom: 1px solid var(--border); height: var(--nav-h); padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: sticky; top: 0; z-index: 20;
     }
-
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .topbar-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .topbar-title { font-size: 16px; font-weight: 700; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    .main {
-      grid-area: main;
-      min-width: 0;
-      width: 100%;
-      padding: 20px;
-      max-width: 1280px;
-      margin: 0 auto;
-    }
+    .main { grid-area: main; min-width: 0; width: 100%; padding: 20px; max-width: 1280px; margin: 0 auto; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
     .stat-card {
-      min-width: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      min-width: 0; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-
     .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
     .stat-value { font-size: 24px; font-weight: 700; margin-top: 4px; }
     .stat-icon {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px;
+      background: var(--primary-soft); color: var(--primary); display: grid; place-items: center;
     }
 
-    .panel {
-      min-width: 0;
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
+    .panel { min-width: 0; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
     .toolbar {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    .toolbar-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      flex: 1 1 240px;
-      min-width: 0;
-    }
+    .toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 240px; min-width: 0; }
     .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .search-wrap {
-      position: relative;
-      flex: 1 1 180px;
-      min-width: 0;
-      max-width: 360px;
-    }
-    .search-wrap i {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      width: 16px;
-      height: 16px;
-      pointer-events: none;
-    }
+    .search-wrap { position: relative; flex: 1 1 180px; min-width: 0; max-width: 340px; }
+    .search-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); width: 16px; height: 16px; pointer-events: none; }
     .search-wrap input { padding-left: 36px; }
 
     .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: middle;
-      white-space: nowrap;
-    }
-    th {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--surface-2);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; white-space: nowrap; }
+    th { font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--surface-2); text-transform: uppercase; letter-spacing: 0.04em; }
     tr:last-child td { border-bottom: 0; }
     tr:hover td { background: #f8fafc; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--surface-2);
-      color: var(--text);
-    }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--text); }
     .badge-active { background: var(--success-soft); color: var(--success); }
     .badge-inactive { background: var(--danger-soft); color: var(--danger); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); }
 
     .actions-cell { display: flex; align-items: center; gap: 6px; }
+    .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
 
-    .empty-state {
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
+    /* Mon-Fri Timetable Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(190px, 1fr));
+      gap: 12px;
+      padding: 14px;
+      min-width: 980px;
     }
+    .day-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 240px;
+    }
+    .day-head {
+      font-size: 13px;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .slot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slot-time { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .slot-subject { font-size: 14px; font-weight: 700; }
+    .slot-meta { font-size: 12px; color: var(--muted); }
+    .slot-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 4px; }
 
     /* Mobile Nav */
     .mobile-only { display: none; }
     .bottom-nav {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      z-index: 30;
-      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; width: 100%;
+      background: var(--surface); border-top: 1px solid var(--border); z-index: 30;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
     }
     .bottom-nav-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 9px 8px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
+      border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 600;
+      padding: 8px 4px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
     }
     .bottom-nav-btn.active { background: var(--primary-soft); color: var(--primary); }
 
-    /* Modal (Fixed ERR_MODAL_FOOTER_CLIP) */
+    /* Modal (ERR_MODAL_FOOTER_CLIP fixed) */
     .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-      overflow: hidden;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; overflow: hidden;
     }
     .modal {
-      width: 100%;
-      max-width: 560px;
-      max-height: min(90dvh, 760px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      width: 100%; max-width: 560px; max-height: min(90dvh, 760px);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
     }
-    .modal-head {
-      flex: 0 0 auto;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .modal-head { flex: 0 0 auto; padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .modal-head h3 { margin: 0; font-size: 16px; }
-    .modal-form {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .modal-body {
-      flex: 1 1 auto;
-      min-height: 0;
-      padding: 16px 18px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .modal-form { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-body { flex: 1 1 auto; min-height: 0; padding: 16px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .form-span-2 { grid-column: span 2; }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 8px 0;
-      cursor: pointer;
-    }
-    .modal-foot {
-      flex: 0 0 auto;
-      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; padding: 8px 0; cursor: pointer; }
+    .modal-foot { flex: 0 0 auto; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 
     .toast {
-      position: fixed;
-      right: 16px;
-      bottom: 20px;
-      z-index: 60;
-      background: var(--text);
-      color: #fff;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      max-width: calc(100vw - 32px);
-      box-shadow: var(--shadow);
+      position: fixed; right: 16px; bottom: 20px; z-index: 60;
+      background: var(--text); color: #fff; padding: 11px 14px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; max-width: calc(100vw - 32px); box-shadow: var(--shadow);
     }
     .toast.error { background: var(--danger); }
 
-    @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: 1fr; }
-    }
-
+    @media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 768px) {
-      .app-shell {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: var(--nav-h) minmax(0, 1fr);
-        grid-template-areas:
-          "topbar"
-          "main";
-      }
+      .stats-grid { grid-template-columns: 1fr; }
+      .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--nav-h) minmax(0, 1fr); grid-template-areas: "topbar" "main"; }
       .sidebar { display: none; }
       .mobile-only { display: inline-flex; }
       .bottom-nav { display: grid; }
@@ -639,6 +361,10 @@
           <i data-lucide="users" style="width:18px;height:18px;"></i>
           <span data-i18n="navTeachers">Teachers</span>
         </button>
+        <button type="button" class="nav-item" data-tab="timetables">
+          <i data-lucide="calendar-days" style="width:18px;height:18px;"></i>
+          <span data-i18n="navTimetables">Timetables</span>
+        </button>
       </nav>
 
       <div class="sidebar-foot">
@@ -686,6 +412,13 @@
         </div>
         <div class="stat-card">
           <div>
+            <div class="stat-label" data-i18n="statSlots">Weekly Slots</div>
+            <div id="slotCount" class="stat-value tabular">0</div>
+          </div>
+          <div class="stat-icon"><i data-lucide="calendar-days" style="width:20px;height:20px;"></i></div>
+        </div>
+        <div class="stat-card">
+          <div>
             <div class="stat-label" data-i18n="statActive">Active Records</div>
             <div id="activeCount" class="stat-value tabular">0</div>
           </div>
@@ -705,26 +438,38 @@
               <option value="active" data-i18n="statusActive">Active</option>
               <option value="inactive" data-i18n="statusInactive">Inactive</option>
             </select>
+            <select id="roomFilter" class="select hidden" style="width:auto;min-width:128px;">
+              <option value="all" data-i18n="filterAllRooms">All Rooms</option>
+            </select>
           </div>
 
           <div class="toolbar-actions">
+            <button type="button" id="viewModeBtn" class="btn btn-secondary btn-sm hidden">
+              <i data-lucide="columns-3" style="width:15px;height:15px;"></i>
+              <span id="viewModeLabel" data-i18n="viewMatrix">Mon-Fri Grid</span>
+            </button>
             <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">
               <i data-lucide="download" style="width:15px;height:15px;"></i>
               <span data-i18n="exportCsv">Export CSV</span>
             </button>
             <button type="button" id="addBtn" class="btn btn-primary btn-sm">
-              <i data-lucide="user-plus" style="width:15px;height:15px;"></i>
+              <i data-lucide="plus" style="width:15px;height:15px;"></i>
               <span id="addBtnLabel" data-i18n="addStudent">Register Student</span>
             </button>
           </div>
         </div>
 
-        <div class="table-wrap">
+        <div id="tableSection" class="table-wrap">
           <table>
             <thead id="tableHead"></thead>
             <tbody id="tableBody"></tbody>
           </table>
         </div>
+
+        <div id="matrixSection" class="table-wrap hidden">
+          <div id="matrixGrid" class="matrix-grid"></div>
+        </div>
+
         <div id="emptyState" class="empty-state hidden">
           <i data-lucide="inbox" style="width:32px;height:32px;margin-bottom:8px;opacity:0.7;"></i>
           <div data-i18n="emptyRecords">No records found.</div>
@@ -734,12 +479,16 @@
 
     <nav class="bottom-nav" aria-label="Mobile Navigation">
       <button type="button" class="bottom-nav-btn active" data-tab="students">
-        <i data-lucide="graduation-cap" style="width:17px;height:17px;"></i>
+        <i data-lucide="graduation-cap" style="width:16px;height:16px;"></i>
         <span data-i18n="navStudents">Students</span>
       </button>
       <button type="button" class="bottom-nav-btn" data-tab="teachers">
-        <i data-lucide="users" style="width:17px;height:17px;"></i>
+        <i data-lucide="users" style="width:16px;height:16px;"></i>
         <span data-i18n="navTeachers">Teachers</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="timetables">
+        <i data-lucide="calendar-days" style="width:16px;height:16px;"></i>
+        <span data-i18n="navTimetables">Timetables</span>
       </button>
     </nav>
   </div>
@@ -756,6 +505,7 @@
       <form id="recordForm" class="modal-form">
         <div class="modal-body">
           <div class="form-grid" id="formFields"></div>
+          <div id="formError" class="error-text" role="alert"></div>
         </div>
         <div class="modal-foot">
           <button type="button" id="cancelFormBtn" class="btn btn-secondary" data-i18n="cancel">Cancel</button>
@@ -831,14 +581,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
-      getFirestore,
-      collection,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      doc,
-      onSnapshot,
-      serverTimestamp
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -851,12 +594,18 @@
       measurementId: "G-9ZSWKEZJVT"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
+    const db = getFirestore(initializeApp(firebaseConfig));
     const ADMIN_PASS = "0919";
     const AUTH_KEY = "pa_admin_unlocked_v1";
     const LANG_KEY = "pa_admin_lang_v1";
+
+    const DAYS = [
+      { key: "1", zh: "星期一", ms: "Isnin", en: "Monday" },
+      { key: "2", zh: "星期二", ms: "Selasa", en: "Tuesday" },
+      { key: "3", zh: "星期三", ms: "Rabu", en: "Wednesday" },
+      { key: "4", zh: "星期四", ms: "Khamis", en: "Thursday" },
+      { key: "5", zh: "星期五", ms: "Jumaat", en: "Friday" }
+    ];
 
     const I18N = {
       zh: {
@@ -868,53 +617,48 @@
         invalidPass: "密码错误，请重试。",
         navStudents: "学生管理",
         navTeachers: "老师管理",
+        navTimetables: "教室时间表",
         lockBtn: "锁定",
         statStudents: "学生总数",
         statTeachers: "老师总数",
-        statActive: "在籍/在职数",
-        searchPlaceholder: "搜索姓名、编号、账号、电话...",
+        statSlots: "每周时段",
+        statActive: "启用档案",
+        searchPlaceholder: "搜索姓名、科目、科室、老师...",
         filterAll: "全部状态",
+        filterAllRooms: "全部科室",
         statusActive: "启用",
         statusInactive: "停用",
+        viewMatrix: "周一至五网格",
+        viewList: "列表视图",
         exportCsv: "导出 CSV",
         addStudent: "注册学生",
         addTeacher: "注册老师",
+        addSlot: "新增时段",
         editStudent: "修改学生资料",
         editTeacher: "修改老师资料",
+        editSlot: "修改时间表时段",
         emptyRecords: "暂无符合条件的记录。",
-        cancel: "取消",
-        save: "保存",
-        delete: "删除",
+        cancel: "取消", save: "保存", delete: "删除",
         confirmDeleteTitle: "确认删除",
         confirmDeleteDesc: "确定要删除「{name}」吗？此操作无法撤销。",
-        colCode: "编号",
-        colName: "姓名",
-        colLevelOrSubject: "学校/年级",
-        colSubjects: "任教科目",
-        colAccount: "登录账号",
-        colAuthState: "密码状态",
-        colStatus: "状态",
-        colActions: "操作",
-        fCode: "编号",
-        fName: "姓名",
-        fSchool: "学校",
-        fLevel: "年级 / 班型",
-        fParent: "家长姓名",
-        fSubjects: "任教科目",
-        fPhone: "联系电话",
-        fEmail: "电子邮箱",
-        fStatus: "状态",
-        fNotes: "备注",
-        fUsername: "登录账号",
-        fInitialPass: "初始密码",
-        fActivePass: "当前生效密码 (Firestore)",
-        fMustChange: "下次登录强制要求修改密码",
-        resetToInitial: "将当前密码重置为初始密码",
-        credTitle: "登录密码管理",
-        mustChangeBadge: "首次需改密",
-        readyBadge: "已设密码",
-        savedOk: "已保存至 Firestore",
-        deletedOk: "已删除记录",
+        colCode: "编号", colName: "姓名", colLevelOrSubject: "学校/年级",
+        colDob: "生日", colGender: "性别", colSubjects: "任教科目",
+        colAccount: "登录账号", colAuthState: "密码状态", colStatus: "状态",
+        colDay: "星期", colTime: "时间", colSubject: "科目", colRoom: "科室",
+        colTeacher: "老师", colLevel: "年级", colActions: "操作",
+        fCode: "编号", fName: "姓名", fSchool: "学校", fLevel: "年级 / 班型",
+        fDob: "生日 (yyyymmdd)", fGender: "性别", fParent: "家长姓名",
+        fSubjects: "任教科目", fPhone: "联系电话", fEmail: "电子邮箱",
+        fStatus: "状态", fNotes: "备注", fUsername: "登录账号",
+        fInitialPass: "初始密码", fActivePass: "当前生效密码 (Firestore)",
+        fMustChange: "下次登录强制要求修改密码", resetToInitial: "将当前密码重置为初始密码",
+        credTitle: "登录密码管理", mustChangeBadge: "首次需改密", readyBadge: "已设密码",
+        fDay: "星期几", fStartTime: "开始时间", fEndTime: "结束时间",
+        fSubject: "科目", fRoom: "科室 / 课室", fTeacher: "负责老师", fSlotLevel: "适用年级（可选）",
+        genderMale: "男", genderFemale: "女",
+        dobInvalid: "生日格式必须为 8 位数字 yyyymmdd（例如 20150919）。",
+        timeInvalid: "结束时间必须晚于开始时间。",
+        savedOk: "已保存至 Firestore", deletedOk: "已删除记录",
         fsError: "Firestore 操作失败，请检查网络安全规则或网络。"
       },
       ms: {
@@ -923,57 +667,42 @@
         adminPortal: "Portal Pengurusan Kaunter",
         passwordLabel: "Kata Laluan Admin",
         unlockBtn: "Buka Portal Admin",
-        invalidPass: "Kata laluan tidak sah. Sila cuba lagi.",
-        navStudents: "Pelajar",
-        navTeachers: "Guru",
+        invalidPass: "Kata laluan tidak sah.",
+        navStudents: "Pelajar", navTeachers: "Guru", navTimetables: "Jadual Kelas",
         lockBtn: "Kunci",
-        statStudents: "Jumlah Pelajar",
-        statTeachers: "Jumlah Guru",
-        statActive: "Rekod Aktif",
-        searchPlaceholder: "Cari nama, ID, akaun, telefon...",
-        filterAll: "Semua Status",
-        statusActive: "Aktif",
-        statusInactive: "Tidak Aktif",
+        statStudents: "Jumlah Pelajar", statTeachers: "Jumlah Guru",
+        statSlots: "Slot Mingguan", statActive: "Rekod Aktif",
+        searchPlaceholder: "Cari nama, subjek, bilik, guru...",
+        filterAll: "Semua Status", filterAllRooms: "Semua Bilik",
+        statusActive: "Aktif", statusInactive: "Tidak Aktif",
+        viewMatrix: "Grid Isnin-Jumaat", viewList: "Senarai",
         exportCsv: "Eksport CSV",
-        addStudent: "Daftar Pelajar",
-        addTeacher: "Daftar Guru",
-        editStudent: "Kemaskini Pelajar",
-        editTeacher: "Kemaskini Guru",
+        addStudent: "Daftar Pelajar", addTeacher: "Daftar Guru", addSlot: "Tambah Slot",
+        editStudent: "Kemaskini Pelajar", editTeacher: "Kemaskini Guru", editSlot: "Kemaskini Slot",
         emptyRecords: "Tiada rekod ditemui.",
-        cancel: "Batal",
-        save: "Simpan",
-        delete: "Padam",
+        cancel: "Batal", save: "Simpan", delete: "Padam",
         confirmDeleteTitle: "Sahkan Pemadaman",
         confirmDeleteDesc: "Padam \"{name}\"? Tindakan ini tidak boleh diundur.",
-        colCode: "ID",
-        colName: "Nama",
-        colLevelOrSubject: "Sekolah / Tingkatan",
-        colSubjects: "Subjek",
-        colAccount: "Akaun",
-        colAuthState: "Kata Laluan",
-        colStatus: "Status",
-        colActions: "Tindakan",
-        fCode: "ID / Kod",
-        fName: "Nama Penuh",
-        fSchool: "Sekolah",
-        fLevel: "Tingkatan / Kelas",
-        fParent: "Nama Penjaga",
-        fSubjects: "Subjek Diajar",
-        fPhone: "No. Telefon",
-        fEmail: "E-mel",
-        fStatus: "Status",
-        fNotes: "Catatan",
-        fUsername: "Akaun Log Masuk",
-        fInitialPass: "Kata Laluan Awal",
-        fActivePass: "Kata Laluan Aktif (Firestore)",
+        colCode: "ID", colName: "Nama", colLevelOrSubject: "Sekolah/Tahun",
+        colDob: "Tarikh Lahir", colGender: "Jantina", colSubjects: "Subjek",
+        colAccount: "Akaun", colAuthState: "Kata Laluan", colStatus: "Status",
+        colDay: "Hari", colTime: "Masa", colSubject: "Subjek", colRoom: "Bilik",
+        colTeacher: "Guru", colLevel: "Tahun", colActions: "Tindakan",
+        fCode: "ID / Kod", fName: "Nama Penuh", fSchool: "Sekolah", fLevel: "Tahun / Kelas",
+        fDob: "Tarikh Lahir (yyyymmdd)", fGender: "Jantina", fParent: "Nama Penjaga",
+        fSubjects: "Subjek Diajar", fPhone: "No. Telefon", fEmail: "E-mel",
+        fStatus: "Status", fNotes: "Catatan", fUsername: "Akaun Log Masuk",
+        fInitialPass: "Kata Laluan Awal", fActivePass: "Kata Laluan Aktif",
         fMustChange: "Wajib tukar kata laluan pada log masuk seterusnya",
         resetToInitial: "Tetapkan semula ke kata laluan awal",
-        credTitle: "Pengurusan Kata Laluan",
-        mustChangeBadge: "Tukar Awal",
-        readyBadge: "Ditetapkan",
-        savedOk: "Disimpan ke Firestore",
-        deletedOk: "Rekod dipadamkan",
-        fsError: "Ralat Firestore. Semak peraturan keselamatan atau sambungan."
+        credTitle: "Pengurusan Kata Laluan", mustChangeBadge: "Tukar Awal", readyBadge: "Ditetapkan",
+        fDay: "Hari", fStartTime: "Masa Mula", fEndTime: "Masa Tamat",
+        fSubject: "Subjek", fRoom: "Bilik / Unit", fTeacher: "Guru Bertugas", fSlotLevel: "Tahun (Pilihan)",
+        genderMale: "Lelaki", genderFemale: "Perempuan",
+        dobInvalid: "Format tarikh lahir mesti 8 digit yyyymmdd (cth: 20150919).",
+        timeInvalid: "Masa tamat mesti selepas masa mula.",
+        savedOk: "Disimpan ke Firestore", deletedOk: "Rekod dipadamkan",
+        fsError: "Ralat Firestore."
       },
       en: {
         docTitle: "Admin Portal | Perintis Aspirasi",
@@ -981,67 +710,50 @@
         adminPortal: "Front Desk Admin",
         passwordLabel: "Admin Password",
         unlockBtn: "Unlock Admin",
-        invalidPass: "Incorrect password. Please try again.",
-        navStudents: "Students",
-        navTeachers: "Teachers",
+        invalidPass: "Incorrect password.",
+        navStudents: "Students", navTeachers: "Teachers", navTimetables: "Timetables",
         lockBtn: "Lock",
-        statStudents: "Total Students",
-        statTeachers: "Total Teachers",
-        statActive: "Active Records",
-        searchPlaceholder: "Search name, ID, account, phone...",
-        filterAll: "All Status",
-        statusActive: "Active",
-        statusInactive: "Inactive",
+        statStudents: "Total Students", statTeachers: "Total Teachers",
+        statSlots: "Weekly Slots", statActive: "Active Records",
+        searchPlaceholder: "Search name, subject, room, teacher...",
+        filterAll: "All Status", filterAllRooms: "All Rooms",
+        statusActive: "Active", statusInactive: "Inactive",
+        viewMatrix: "Mon-Fri Grid", viewList: "List View",
         exportCsv: "Export CSV",
-        addStudent: "Register Student",
-        addTeacher: "Register Teacher",
-        editStudent: "Edit Student",
-        editTeacher: "Edit Teacher",
+        addStudent: "Register Student", addTeacher: "Register Teacher", addSlot: "Add Slot",
+        editStudent: "Edit Student", editTeacher: "Edit Teacher", editSlot: "Edit Slot",
         emptyRecords: "No records found.",
-        cancel: "Cancel",
-        save: "Save",
-        delete: "Delete",
+        cancel: "Cancel", save: "Save", delete: "Delete",
         confirmDeleteTitle: "Confirm Deletion",
         confirmDeleteDesc: "Delete \"{name}\"? This action cannot be undone.",
-        colCode: "ID",
-        colName: "Name",
-        colLevelOrSubject: "School / Level",
-        colSubjects: "Subjects",
-        colAccount: "Account",
-        colAuthState: "Password",
-        colStatus: "Status",
-        colActions: "Actions",
-        fCode: "ID / Code",
-        fName: "Full Name",
-        fSchool: "School",
-        fLevel: "Level / Class",
-        fParent: "Guardian Name",
-        fSubjects: "Subjects Taught",
-        fPhone: "Phone Number",
-        fEmail: "Email",
-        fStatus: "Status",
-        fNotes: "Notes",
-        fUsername: "Login Account",
-        fInitialPass: "Initial Password",
-        fActivePass: "Active Password (Firestore)",
+        colCode: "ID", colName: "Name", colLevelOrSubject: "School/Level",
+        colDob: "DOB", colGender: "Gender", colSubjects: "Subjects",
+        colAccount: "Account", colAuthState: "Password", colStatus: "Status",
+        colDay: "Day", colTime: "Time", colSubject: "Subject", colRoom: "Room",
+        colTeacher: "Teacher", colLevel: "Level", colActions: "Actions",
+        fCode: "ID / Code", fName: "Full Name", fSchool: "School", fLevel: "Level / Class",
+        fDob: "DOB (yyyymmdd)", fGender: "Gender", fParent: "Guardian Name",
+        fSubjects: "Subjects Taught", fPhone: "Phone Number", fEmail: "Email",
+        fStatus: "Status", fNotes: "Notes", fUsername: "Login Account",
+        fInitialPass: "Initial Password", fActivePass: "Active Password (Firestore)",
         fMustChange: "Require password change on next login",
         resetToInitial: "Reset active password to initial",
-        credTitle: "Login Credentials",
-        mustChangeBadge: "Change Required",
-        readyBadge: "Set",
-        savedOk: "Saved to Firestore",
-        deletedOk: "Record deleted",
-        fsError: "Firestore error. Check security rules or network."
+        credTitle: "Login Credentials", mustChangeBadge: "Change Required", readyBadge: "Set",
+        fDay: "Day of Week", fStartTime: "Start Time", fEndTime: "End Time",
+        fSubject: "Subject", fRoom: "Room / Unit", fTeacher: "Teacher", fSlotLevel: "Level (Optional)",
+        genderMale: "Male", genderFemale: "Female",
+        dobInvalid: "DOB must be 8 digits yyyymmdd (e.g., 20150919).",
+        timeInvalid: "End time must be after start time.",
+        savedOk: "Saved to Firestore", deletedOk: "Record deleted",
+        fsError: "Firestore error."
       }
     };
 
     function detectDeviceLang() {
       const saved = localStorage.getItem(LANG_KEY);
       if (saved && I18N[saved]) return saved;
-      const candidates = Array.isArray(navigator.languages) && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || "en"];
-      for (const raw of candidates) {
+      const list = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (const raw of list) {
         const tag = String(raw).toLowerCase();
         if (tag.startsWith("zh")) return "zh";
         if (tag.startsWith("ms") || tag.startsWith("bm") || tag.startsWith("my")) return "ms";
@@ -1052,33 +764,39 @@
     const state = {
       lang: detectDeviceLang(),
       tab: "students",
+      timetableView: "matrix",
       students: [],
       teachers: [],
+      timetables: [],
       search: "",
       status: "all",
+      room: "all",
       editingId: null,
       credTarget: null,
       deleteTarget: null,
       unsubs: []
     };
 
-    const t = (key) => I18N[state.lang]?.[key] ?? I18N.en[key] ?? key;
+    const t = (k) => I18N[state.lang]?.[k] ?? I18N.en[k] ?? k;
+    const dayLabel = (k) => DAYS.find((d) => d.key === String(k))?.[state.lang] || String(k || "-");
 
-    function showToast(message, isError = false) {
+    function showToast(msg, isError = false) {
       const el = document.getElementById("toast");
-      el.textContent = message;
+      el.textContent = msg;
       el.classList.toggle("error", isError);
       el.classList.remove("hidden");
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
     }
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatGender(g) {
+      if (g === "male") return t("genderMale");
+      if (g === "female") return t("genderFemale");
+      return g || "-";
     }
 
     function applyLanguage(lang) {
@@ -1086,28 +804,31 @@
       localStorage.setItem(LANG_KEY, state.lang);
       document.documentElement.lang = state.lang === "zh" ? "zh-CN" : state.lang === "ms" ? "ms-MY" : "en";
       document.title = t("docTitle");
-
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (key === "addStudent" || key === "addTeacher") return;
+        if (["addStudent", "addTeacher", "addSlot", "viewMatrix", "viewList"].includes(key)) return;
         el.textContent = t(key);
       });
-
       document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
-      });
-
+      document.querySelectorAll(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
       renderTabMeta();
       renderStats();
-      renderTable();
+      renderRoomFilter();
+      renderCurrentTab();
       lucide.createIcons();
     }
 
     function renderTabMeta() {
-      const isStudents = state.tab === "students";
-      document.getElementById("pageTitle").textContent = isStudents ? t("navStudents") : t("navTeachers");
-      document.getElementById("addBtnLabel").textContent = isStudents ? t("addStudent") : t("addTeacher");
+      const titleMap = { students: "navStudents", teachers: "navTeachers", timetables: "navTimetables" };
+      const addMap = { students: "addStudent", teachers: "addTeacher", timetables: "addSlot" };
+      document.getElementById("pageTitle").textContent = t(titleMap[state.tab]);
+      document.getElementById("addBtnLabel").textContent = t(addMap[state.tab]);
+
+      const isTT = state.tab === "timetables";
+      document.getElementById("statusFilter").classList.toggle("hidden", isTT);
+      document.getElementById("roomFilter").classList.toggle("hidden", !isTT);
+      document.getElementById("viewModeBtn").classList.toggle("hidden", !isTT);
+      document.getElementById("viewModeLabel").textContent = state.timetableView === "matrix" ? t("viewList") : t("viewMatrix");
 
       document.querySelectorAll(".nav-item, .bottom-nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === state.tab);
@@ -1117,175 +838,301 @@
     function renderStats() {
       document.getElementById("studentCount").textContent = String(state.students.length);
       document.getElementById("teacherCount").textContent = String(state.teachers.length);
-      const activeStudents = state.students.filter((x) => (x.status || "active") === "active").length;
-      const activeTeachers = state.teachers.filter((x) => (x.status || "active") === "active").length;
-      document.getElementById("activeCount").textContent = String(activeStudents + activeTeachers);
+      document.getElementById("slotCount").textContent = String(state.timetables.length);
+      const activeS = state.students.filter((x) => (x.status || "active") === "active").length;
+      const activeT = state.teachers.filter((x) => (x.status || "active") === "active").length;
+      document.getElementById("activeCount").textContent = String(activeS + activeT);
+    }
+
+    function renderRoomFilter() {
+      const sel = document.getElementById("roomFilter");
+      const rooms = [...new Set(state.timetables.map((x) => x.room).filter(Boolean))].sort();
+      const prev = state.room;
+      sel.innerHTML = `<option value="all">${escapeHtml(t("filterAllRooms"))}</option>` +
+        rooms.map((r) => `<option value="${escapeHtml(r)}" ${r === prev ? "selected" : ""}>${escapeHtml(r)}</option>`).join("");
     }
 
     function getFilteredRows() {
-      const list = state.tab === "students" ? state.students : state.teachers;
       const q = state.search.trim().toLowerCase();
+      if (state.tab === "timetables") {
+        return state.timetables
+          .filter((item) => {
+            if (state.room !== "all" && (item.room || "") !== state.room) return false;
+            if (!q) return true;
+            return [item.subject, item.room, item.teacherName, item.level, dayLabel(item.dayOfWeek), item.startTime, item.endTime]
+              .join(" ").toLowerCase().includes(q);
+          })
+          .sort((a, b) => String(a.dayOfWeek).localeCompare(String(b.dayOfWeek)) || String(a.startTime || "").localeCompare(String(b.startTime || "")));
+      }
+
+      const list = state.tab === "students" ? state.students : state.teachers;
       return list.filter((item) => {
         const st = item.status || "active";
         if (state.status !== "all" && st !== state.status) return false;
         if (!q) return true;
-        const hay = [
-          item.code, item.name, item.school, item.level, item.subjects,
-          item.loginUsername, item.phone, item.guardian, item.email, item.notes
-        ].join(" ").toLowerCase();
-        return hay.includes(q);
+        return [item.code, item.name, item.school, item.level, item.dob, item.subjects, item.loginUsername, item.phone, item.email]
+          .join(" ").toLowerCase().includes(q);
       });
     }
 
-    function renderTable() {
-      const isStudents = state.tab === "students";
-      const thead = document.getElementById("tableHead");
-      const tbody = document.getElementById("tableBody");
+    function renderCurrentTab() {
+      const tableSec = document.getElementById("tableSection");
+      const matrixSec = document.getElementById("matrixSection");
       const empty = document.getElementById("emptyState");
-
-      thead.innerHTML = `
-        <tr>
-          <th>${escapeHtml(t("colCode"))}</th>
-          <th>${escapeHtml(t("colName"))}</th>
-          <th>${escapeHtml(isStudents ? t("colLevelOrSubject") : t("colSubjects"))}</th>
-          <th>${escapeHtml(t("colAccount"))}</th>
-          <th>${escapeHtml(t("colAuthState"))}</th>
-          <th>${escapeHtml(t("colStatus"))}</th>
-          <th>${escapeHtml(t("colActions"))}</th>
-        </tr>
-      `;
-
       const rows = getFilteredRows();
-      if (!rows.length) {
-        tbody.innerHTML = "";
-        empty.classList.remove("hidden");
+
+      if (state.tab === "timetables" && state.timetableView === "matrix") {
+        tableSec.classList.add("hidden");
+        matrixSec.classList.remove("hidden");
+        empty.classList.add("hidden");
+
+        document.getElementById("matrixGrid").innerHTML = DAYS.map((d) => {
+          const daySlots = rows.filter((r) => String(r.dayOfWeek) === d.key);
+          return `
+            <div class="day-col">
+              <div class="day-head">
+                <span>${escapeHtml(d[state.lang])}</span>
+                <span class="badge tabular">${daySlots.length}</span>
+              </div>
+              ${daySlots.length ? daySlots.map((slot) => `
+                <div class="slot-card">
+                  <div class="slot-time tabular">${escapeHtml(slot.startTime || "")} - ${escapeHtml(slot.endTime || "")}</div>
+                  <div class="slot-subject">${escapeHtml(slot.subject || "-")}</div>
+                  <div class="slot-meta">${escapeHtml(t("colRoom"))}: <strong>${escapeHtml(slot.room || "-")}</strong></div>
+                  <div class="slot-meta">${escapeHtml(t("colTeacher"))}: ${escapeHtml(slot.teacherName || "-")}</div>
+                  ${slot.level ? `<div class="slot-meta">${escapeHtml(t("colLevel"))}: ${escapeHtml(slot.level)}</div>` : ""}
+                  <div class="slot-actions">
+                    <button type="button" class="btn btn-secondary btn-icon" data-action="edit" data-id="${escapeHtml(slot.id)}" aria-label="Edit">
+                      <i data-lucide="pencil" style="width:14px;height:14px;"></i>
+                    </button>
+                    <button type="button" class="btn btn-danger btn-icon" data-action="delete" data-id="${escapeHtml(slot.id)}" aria-label="Delete">
+                      <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join("") : `<div style="color:var(--muted);font-size:12.5px;padding:12px 4px;text-align:center;">-</div>`}
+            </div>
+          `;
+        }).join("");
+        lucide.createIcons();
         return;
       }
+
+      matrixSec.classList.add("hidden");
+      tableSec.classList.remove("hidden");
+      const thead = document.getElementById("tableHead");
+      const tbody = document.getElementById("tableBody");
+
+      if (state.tab === "timetables") {
+        thead.innerHTML = `<tr>
+          <th>${escapeHtml(t("colDay"))}</th><th>${escapeHtml(t("colTime"))}</th>
+          <th>${escapeHtml(t("colSubject"))}</th><th>${escapeHtml(t("colRoom"))}</th>
+          <th>${escapeHtml(t("colTeacher"))}</th><th>${escapeHtml(t("colLevel"))}</th>
+          <th>${escapeHtml(t("colActions"))}</th>
+        </tr>`;
+        if (!rows.length) { tbody.innerHTML = ""; empty.classList.remove("hidden"); return; }
+        empty.classList.add("hidden");
+        tbody.innerHTML = rows.map((slot) => `<tr>
+          <td><strong>${escapeHtml(dayLabel(slot.dayOfWeek))}</strong></td>
+          <td class="tabular">${escapeHtml(slot.startTime || "")} - ${escapeHtml(slot.endTime || "")}</td>
+          <td>${escapeHtml(slot.subject || "-")}</td>
+          <td><span class="badge">${escapeHtml(slot.room || "-")}</span></td>
+          <td>${escapeHtml(slot.teacherName || "-")}</td>
+          <td>${escapeHtml(slot.level || "-")}</td>
+          <td><div class="actions-cell">
+            <button type="button" class="btn btn-secondary btn-icon" data-action="edit" data-id="${escapeHtml(slot.id)}" aria-label="Edit"><i data-lucide="pencil" style="width:15px;height:15px;"></i></button>
+            <button type="button" class="btn btn-danger btn-icon" data-action="delete" data-id="${escapeHtml(slot.id)}" aria-label="Delete"><i data-lucide="trash-2" style="width:15px;height:15px;"></i></button>
+          </div></td>
+        </tr>`).join("");
+        lucide.createIcons();
+        return;
+      }
+
+      const isStudents = state.tab === "students";
+      thead.innerHTML = isStudents
+        ? `<tr>
+            <th>${escapeHtml(t("colCode"))}</th><th>${escapeHtml(t("colName"))}</th>
+            <th>${escapeHtml(t("colLevelOrSubject"))}</th><th>${escapeHtml(t("colDob"))}</th>
+            <th>${escapeHtml(t("colGender"))}</th><th>${escapeHtml(t("colStatus"))}</th>
+            <th>${escapeHtml(t("colActions"))}</th>
+          </tr>`
+        : `<tr>
+            <th>${escapeHtml(t("colCode"))}</th><th>${escapeHtml(t("colName"))}</th>
+            <th>${escapeHtml(t("colSubjects"))}</th><th>${escapeHtml(t("colAccount"))}</th>
+            <th>${escapeHtml(t("colAuthState"))}</th><th>${escapeHtml(t("colStatus"))}</th>
+            <th>${escapeHtml(t("colActions"))}</th>
+          </tr>`;
+
+      if (!rows.length) { tbody.innerHTML = ""; empty.classList.remove("hidden"); return; }
       empty.classList.add("hidden");
 
       tbody.innerHTML = rows.map((item) => {
         const st = item.status || "active";
-        const mustChange = item.mustChangePassword !== false;
-        const thirdCol = isStudents
-          ? [item.school, item.level].filter(Boolean).join(" · ") || "-"
-          : (item.subjects || "-");
-        const account = item.loginUsername || item.email || item.code || "-";
-
-        return `
-          <tr>
+        if (isStudents) {
+          return `<tr>
             <td class="tabular">${escapeHtml(item.code || "-")}</td>
             <td><strong>${escapeHtml(item.name || "-")}</strong></td>
-            <td>${escapeHtml(thirdCol)}</td>
-            <td class="tabular">${escapeHtml(account)}</td>
-            <td>
-              <span class="badge ${mustChange ? "badge-warn" : "badge-active"}">
-                ${escapeHtml(mustChange ? t("mustChangeBadge") : t("readyBadge"))}
-              </span>
-            </td>
-            <td>
-              <span class="badge ${st === "active" ? "badge-active" : "badge-inactive"}">
-                ${escapeHtml(st === "active" ? t("statusActive") : t("statusInactive"))}
-              </span>
-            </td>
-            <td>
-              <div class="actions-cell">
-                <button type="button" class="btn btn-secondary btn-icon" data-action="cred" data-id="${escapeHtml(item.id)}" aria-label="Credentials">
-                  <i data-lucide="key-round" style="width:15px;height:15px;"></i>
-                </button>
-                <button type="button" class="btn btn-secondary btn-icon" data-action="edit" data-id="${escapeHtml(item.id)}" aria-label="Edit">
-                  <i data-lucide="pencil" style="width:15px;height:15px;"></i>
-                </button>
-                <button type="button" class="btn btn-danger btn-icon" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="Delete">
-                  <i data-lucide="trash-2" style="width:15px;height:15px;"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
+            <td>${escapeHtml([item.school, item.level].filter(Boolean).join(" · ") || "-")}</td>
+            <td class="tabular">${escapeHtml(item.dob || "-")}</td>
+            <td>${escapeHtml(formatGender(item.gender))}</td>
+            <td><span class="badge ${st === "active" ? "badge-active" : "badge-inactive"}">${escapeHtml(st === "active" ? t("statusActive") : t("statusInactive"))}</span></td>
+            <td><div class="actions-cell">
+              <button type="button" class="btn btn-secondary btn-icon" data-action="cred" data-id="${escapeHtml(item.id)}" aria-label="Credentials"><i data-lucide="key-round" style="width:15px;height:15px;"></i></button>
+              <button type="button" class="btn btn-secondary btn-icon" data-action="edit" data-id="${escapeHtml(item.id)}" aria-label="Edit"><i data-lucide="pencil" style="width:15px;height:15px;"></i></button>
+              <button type="button" class="btn btn-danger btn-icon" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="Delete"><i data-lucide="trash-2" style="width:15px;height:15px;"></i></button>
+            </div></td>
+          </tr>`;
+        }
+        const mustChange = item.mustChangePassword !== false;
+        return `<tr>
+          <td class="tabular">${escapeHtml(item.code || "-")}</td>
+          <td><strong>${escapeHtml(item.name || "-")}</strong></td>
+          <td>${escapeHtml(item.subjects || "-")}</td>
+          <td class="tabular">${escapeHtml(item.loginUsername || item.email || item.code || "-")}</td>
+          <td><span class="badge ${mustChange ? "badge-warn" : "badge-active"}">${escapeHtml(mustChange ? t("mustChangeBadge") : t("readyBadge"))}</span></td>
+          <td><span class="badge ${st === "active" ? "badge-active" : "badge-inactive"}">${escapeHtml(st === "active" ? t("statusActive") : t("statusInactive"))}</span></td>
+          <td><div class="actions-cell">
+            <button type="button" class="btn btn-secondary btn-icon" data-action="cred" data-id="${escapeHtml(item.id)}" aria-label="Credentials"><i data-lucide="key-round" style="width:15px;height:15px;"></i></button>
+            <button type="button" class="btn btn-secondary btn-icon" data-action="edit" data-id="${escapeHtml(item.id)}" aria-label="Edit"><i data-lucide="pencil" style="width:15px;height:15px;"></i></button>
+            <button type="button" class="btn btn-danger btn-icon" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="Delete"><i data-lucide="trash-2" style="width:15px;height:15px;"></i></button>
+          </div></td>
+        </tr>`;
       }).join("");
-
       lucide.createIcons();
     }
 
     function openFormModal(record = null) {
-      const isStudents = state.tab === "students";
       state.editingId = record ? record.id : null;
-      document.getElementById("formModalTitle").textContent = record
-        ? (isStudents ? t("editStudent") : t("editTeacher"))
-        : (isStudents ? t("addStudent") : t("addTeacher"));
-
+      document.getElementById("formError").textContent = "";
       const container = document.getElementById("formFields");
-      container.innerHTML = `
-        <div class="field">
-          <label for="f_code">${escapeHtml(t("fCode"))}</label>
-          <input id="f_code" name="code" class="input" required value="${escapeHtml(record?.code || "")}" placeholder="${isStudents ? "STU-001" : "TCH-001"}" />
-        </div>
-        <div class="field">
-          <label for="f_status">${escapeHtml(t("fStatus"))}</label>
-          <select id="f_status" name="status" class="select">
-            <option value="active" ${(record?.status || "active") === "active" ? "selected" : ""}>${escapeHtml(t("statusActive"))}</option>
-            <option value="inactive" ${record?.status === "inactive" ? "selected" : ""}>${escapeHtml(t("statusInactive"))}</option>
-          </select>
-        </div>
-        <div class="field form-span-2">
-          <label for="f_name">${escapeHtml(t("fName"))}</label>
-          <input id="f_name" name="name" class="input" required value="${escapeHtml(record?.name || "")}" />
-        </div>
-        ${isStudents ? `
+
+      if (state.tab === "timetables") {
+        document.getElementById("formModalTitle").textContent = record ? t("editSlot") : t("addSlot");
+        const teacherOpts = state.teachers.map((tc) =>
+          `<option value="${escapeHtml(tc.id)}" ${record?.teacherId === tc.id ? "selected" : ""}>${escapeHtml(tc.name || tc.code || tc.email)}</option>`
+        ).join("");
+
+        container.innerHTML = `
           <div class="field">
-            <label for="f_school">${escapeHtml(t("fSchool"))}</label>
-            <input id="f_school" name="school" class="input" value="${escapeHtml(record?.school || "")}" placeholder="SMK ..." />
+            <label for="f_day">${escapeHtml(t("fDay"))}</label>
+            <select id="f_day" name="dayOfWeek" class="select">
+              ${DAYS.map((d) => `<option value="${d.key}" ${(record?.dayOfWeek || "1") === d.key ? "selected" : ""}>${escapeHtml(d[state.lang])}</option>`).join("")}
+            </select>
           </div>
           <div class="field">
-            <label for="f_level">${escapeHtml(t("fLevel"))}</label>
-            <input id="f_level" name="level" class="input" value="${escapeHtml(record?.level || "")}" placeholder="Form 5 / SPM" />
+            <label for="f_room">${escapeHtml(t("fRoom"))}</label>
+            <input id="f_room" name="room" class="input" required value="${escapeHtml(record?.room || "")}" placeholder="Room A / Bilik 1" />
           </div>
           <div class="field">
-            <label for="f_parent">${escapeHtml(t("fParent"))}</label>
-            <input id="f_parent" name="guardian" class="input" value="${escapeHtml(record?.guardian || "")}" />
-          </div>
-        ` : `
-          <div class="field">
-            <label for="f_subjects">${escapeHtml(t("fSubjects"))}</label>
-            <input id="f_subjects" name="subjects" class="input" value="${escapeHtml(record?.subjects || "")}" placeholder="Add Maths, Physics" />
+            <label for="f_start">${escapeHtml(t("fStartTime"))}</label>
+            <input id="f_start" name="startTime" type="time" class="input tabular" required value="${escapeHtml(record?.startTime || "19:00")}" />
           </div>
           <div class="field">
-            <label for="f_email">${escapeHtml(t("fEmail"))}</label>
-            <input id="f_email" name="email" type="email" class="input" value="${escapeHtml(record?.email || "")}" />
+            <label for="f_end">${escapeHtml(t("fEndTime"))}</label>
+            <input id="f_end" name="endTime" type="time" class="input tabular" required value="${escapeHtml(record?.endTime || "20:30")}" />
           </div>
-        `}
-        <div class="field">
-          <label for="f_phone">${escapeHtml(t("fPhone"))}</label>
-          <input id="f_phone" name="phone" class="input" value="${escapeHtml(record?.phone || "")}" placeholder="012-345 6789" />
-        </div>
-        ${isStudents ? `
           <div class="field">
-            <label for="f_email">${escapeHtml(t("fEmail"))}</label>
-            <input id="f_email" name="email" type="email" class="input" value="${escapeHtml(record?.email || "")}" />
+            <label for="f_subject">${escapeHtml(t("fSubject"))}</label>
+            <input id="f_subject" name="subject" class="input" required value="${escapeHtml(record?.subject || "")}" placeholder="Math / Add Maths" />
           </div>
-        ` : ``}
-        <div class="field">
-          <label for="f_username">${escapeHtml(t("fUsername"))}</label>
-          <input id="f_username" name="loginUsername" class="input" value="${escapeHtml(record?.loginUsername || "")}" placeholder="Auto: Email / Code" />
-        </div>
-        <div class="field">
-          <label for="f_initpass">${escapeHtml(t("fInitialPass"))}</label>
-          <input id="f_initpass" name="initialPassword" class="input tabular" value="${escapeHtml(record?.initialPassword || "123456")}" />
-        </div>
-        <div class="field form-span-2" style="margin-bottom:0;">
-          <label for="f_notes">${escapeHtml(t("fNotes"))}</label>
-          <textarea id="f_notes" name="notes" rows="2" class="textarea">${escapeHtml(record?.notes || "")}</textarea>
-        </div>
-      `;
+          <div class="field">
+            <label for="f_teacher">${escapeHtml(t("fTeacher"))}</label>
+            <select id="f_teacher" name="teacherId" class="select" required>
+              <option value="">--</option>
+              ${teacherOpts}
+            </select>
+          </div>
+          <div class="field form-span-2" style="margin-bottom:0;">
+            <label for="f_slot_level">${escapeHtml(t("fSlotLevel"))}</label>
+            <input id="f_slot_level" name="level" class="input" value="${escapeHtml(record?.level || "")}" placeholder="Year 5 / Form 5" />
+          </div>
+        `;
+      } else {
+        const isStudents = state.tab === "students";
+        document.getElementById("formModalTitle").textContent = record
+          ? (isStudents ? t("editStudent") : t("editTeacher"))
+          : (isStudents ? t("addStudent") : t("addTeacher"));
+
+        container.innerHTML = `
+          <div class="field">
+            <label for="f_code">${escapeHtml(t("fCode"))}</label>
+            <input id="f_code" name="code" class="input" required value="${escapeHtml(record?.code || "")}" placeholder="${isStudents ? "STU-001" : "TCH-001"}" />
+          </div>
+          <div class="field">
+            <label for="f_status">${escapeHtml(t("fStatus"))}</label>
+            <select id="f_status" name="status" class="select">
+              <option value="active" ${(record?.status || "active") === "active" ? "selected" : ""}>${escapeHtml(t("statusActive"))}</option>
+              <option value="inactive" ${record?.status === "inactive" ? "selected" : ""}>${escapeHtml(t("statusInactive"))}</option>
+            </select>
+          </div>
+          <div class="field form-span-2">
+            <label for="f_name">${escapeHtml(t("fName"))}</label>
+            <input id="f_name" name="name" class="input" required value="${escapeHtml(record?.name || "")}" />
+          </div>
+          ${isStudents ? `
+            <div class="field">
+              <label for="f_dob">${escapeHtml(t("fDob"))}</label>
+              <input id="f_dob" name="dob" class="input tabular" inputmode="numeric" maxlength="8" pattern="\\d{8}" value="${escapeHtml(record?.dob || "")}" placeholder="20150919" />
+            </div>
+            <div class="field">
+              <label for="f_gender">${escapeHtml(t("fGender"))}</label>
+              <select id="f_gender" name="gender" class="select">
+                <option value="male" ${record?.gender === "male" ? "selected" : ""}>${escapeHtml(t("genderMale"))}</option>
+                <option value="female" ${record?.gender === "female" ? "selected" : ""}>${escapeHtml(t("genderFemale"))}</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f_school">${escapeHtml(t("fSchool"))}</label>
+              <input id="f_school" name="school" class="input" value="${escapeHtml(record?.school || "")}" />
+            </div>
+            <div class="field">
+              <label for="f_level">${escapeHtml(t("fLevel"))}</label>
+              <input id="f_level" name="level" class="input" value="${escapeHtml(record?.level || "")}" placeholder="Year 5" />
+            </div>
+            <div class="field">
+              <label for="f_parent">${escapeHtml(t("fParent"))}</label>
+              <input id="f_parent" name="guardian" class="input" value="${escapeHtml(record?.guardian || "")}" />
+            </div>
+          ` : `
+            <div class="field">
+              <label for="f_subjects">${escapeHtml(t("fSubjects"))}</label>
+              <input id="f_subjects" name="subjects" class="input" value="${escapeHtml(record?.subjects || "")}" placeholder="Add Maths, Physics" />
+            </div>
+            <div class="field">
+              <label for="f_email">${escapeHtml(t("fEmail"))}</label>
+              <input id="f_email" name="email" type="email" class="input" value="${escapeHtml(record?.email || "")}" />
+            </div>
+          `}
+          <div class="field">
+            <label for="f_phone">${escapeHtml(t("fPhone"))}</label>
+            <input id="f_phone" name="phone" class="input" value="${escapeHtml(record?.phone || "")}" />
+          </div>
+          ${isStudents ? `
+            <div class="field">
+              <label for="f_email">${escapeHtml(t("fEmail"))}</label>
+              <input id="f_email" name="email" type="email" class="input" value="${escapeHtml(record?.email || "")}" />
+            </div>
+          ` : ""}
+          <div class="field">
+            <label for="f_username">${escapeHtml(t("fUsername"))}</label>
+            <input id="f_username" name="loginUsername" class="input" value="${escapeHtml(record?.loginUsername || "")}" placeholder="Auto: Email / Code" />
+          </div>
+          <div class="field">
+            <label for="f_initpass">${escapeHtml(t("fInitialPass"))}</label>
+            <input id="f_initpass" name="initialPassword" class="input tabular" value="${escapeHtml(record?.initialPassword || "123456")}" />
+          </div>
+          <div class="field form-span-2" style="margin-bottom:0;">
+            <label for="f_notes">${escapeHtml(t("fNotes"))}</label>
+            <textarea id="f_notes" name="notes" rows="2" class="textarea">${escapeHtml(record?.notes || "")}</textarea>
+          </div>
+        `;
+      }
 
       document.getElementById("formModal").classList.remove("hidden");
       lucide.createIcons();
     }
 
-    function closeFormModal() {
-      document.getElementById("formModal").classList.add("hidden");
-      state.editingId = null;
-    }
+    function closeFormModal() { document.getElementById("formModal").classList.add("hidden"); state.editingId = null; }
 
     function openCredModal(record) {
       state.credTarget = record;
@@ -1297,48 +1144,40 @@
       document.getElementById("credModal").classList.remove("hidden");
       lucide.createIcons();
     }
-
-    function closeCredModal() {
-      document.getElementById("credModal").classList.add("hidden");
-      state.credTarget = null;
-    }
+    function closeCredModal() { document.getElementById("credModal").classList.add("hidden"); state.credTarget = null; }
 
     function openDeleteModal(record) {
       state.deleteTarget = record;
-      document.getElementById("deleteDesc").textContent =
-        t("confirmDeleteDesc").replace("{name}", record.name || record.code || "");
+      const label = record.name || record.subject || record.code || "";
+      document.getElementById("deleteDesc").textContent = t("confirmDeleteDesc").replace("{name}", label);
       document.getElementById("deleteModal").classList.remove("hidden");
       lucide.createIcons();
     }
-
-    function closeDeleteModal() {
-      document.getElementById("deleteModal").classList.add("hidden");
-      state.deleteTarget = null;
-    }
+    function closeDeleteModal() { document.getElementById("deleteModal").classList.add("hidden"); state.deleteTarget = null; }
 
     function subscribeFirestore() {
       state.unsubs.forEach((u) => u());
       state.unsubs = [];
+      const mapSnap = (snap) => snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 
-      const mapSnap = (snap) => snap.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => String(a.code || a.name || "").localeCompare(String(b.code || b.name || "")));
+      state.unsubs.push(onSnapshot(collection(db, "students"), (snap) => {
+        state.students = mapSnap(snap).sort((a, b) => String(a.code || a.name || "").localeCompare(String(b.code || b.name || "")));
+        renderStats();
+        if (state.tab === "students") renderCurrentTab();
+      }, () => showToast(t("fsError"), true)));
 
-      state.unsubs.push(
-        onSnapshot(collection(db, "students"), (snap) => {
-          state.students = mapSnap(snap);
-          renderStats();
-          if (state.tab === "students") renderTable();
-        }, () => showToast(t("fsError"), true))
-      );
+      state.unsubs.push(onSnapshot(collection(db, "teachers"), (snap) => {
+        state.teachers = mapSnap(snap).sort((a, b) => String(a.code || a.name || "").localeCompare(String(b.code || b.name || "")));
+        renderStats();
+        if (state.tab === "teachers") renderCurrentTab();
+      }, () => showToast(t("fsError"), true)));
 
-      state.unsubs.push(
-        onSnapshot(collection(db, "teachers"), (snap) => {
-          state.teachers = mapSnap(snap);
-          renderStats();
-          if (state.tab === "teachers") renderTable();
-        }, () => showToast(t("fsError"), true))
-      );
+      state.unsubs.push(onSnapshot(collection(db, "timetables"), (snap) => {
+        state.timetables = mapSnap(snap);
+        renderStats();
+        renderRoomFilter();
+        if (state.tab === "timetables") renderCurrentTab();
+      }, () => showToast(t("fsError"), true)));
     }
 
     function enterApp() {
@@ -1359,70 +1198,75 @@
       document.getElementById("authError").textContent = "";
     }
 
-    // Events
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-    });
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
 
     document.getElementById("authForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (document.getElementById("adminPassInput").value.trim() === ADMIN_PASS) {
-        enterApp();
-      } else {
-        document.getElementById("authError").textContent = t("invalidPass");
-      }
+      if (document.getElementById("adminPassInput").value.trim() === ADMIN_PASS) enterApp();
+      else document.getElementById("authError").textContent = t("invalidPass");
     });
 
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.tab = btn.dataset.tab;
         renderTabMeta();
-        renderTable();
+        renderCurrentTab();
       });
+    });
+
+    document.getElementById("viewModeBtn").addEventListener("click", () => {
+      state.timetableView = state.timetableView === "matrix" ? "list" : "matrix";
+      renderTabMeta();
+      renderCurrentTab();
     });
 
     document.getElementById("lockBtn").addEventListener("click", lockApp);
     document.getElementById("mobileLockBtn").addEventListener("click", lockApp);
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      state.search = e.target.value;
-      renderTable();
-    });
-
-    document.getElementById("statusFilter").addEventListener("change", (e) => {
-      state.status = e.target.value;
-      renderTable();
-    });
-
+    document.getElementById("searchInput").addEventListener("input", (e) => { state.search = e.target.value; renderCurrentTab(); });
+    document.getElementById("statusFilter").addEventListener("change", (e) => { state.status = e.target.value; renderCurrentTab(); });
+    document.getElementById("roomFilter").addEventListener("change", (e) => { state.room = e.target.value; renderCurrentTab(); });
     document.getElementById("addBtn").addEventListener("click", () => openFormModal(null));
 
-    document.getElementById("tableBody").addEventListener("click", (e) => {
+    const handleActionClick = (e) => {
       const btn = e.target.closest("button[data-action]");
       if (!btn) return;
-      const list = state.tab === "students" ? state.students : state.teachers;
+      const list = state.tab === "students" ? state.students : state.tab === "teachers" ? state.teachers : state.timetables;
       const record = list.find((x) => x.id === btn.dataset.id);
       if (!record) return;
       if (btn.dataset.action === "cred") openCredModal(record);
       if (btn.dataset.action === "edit") openFormModal(record);
       if (btn.dataset.action === "delete") openDeleteModal(record);
-    });
+    };
+    document.getElementById("tableBody").addEventListener("click", handleActionClick);
+    document.getElementById("matrixGrid").addEventListener("click", handleActionClick);
 
     document.getElementById("recordForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      const payload = Object.fromEntries(fd.entries());
-      payload.loginUsername = (payload.loginUsername || payload.email || payload.code || "").trim();
-      payload.initialPassword = (payload.initialPassword || "123456").trim();
+      const errEl = document.getElementById("formError");
+      errEl.textContent = "";
+      const payload = Object.fromEntries(new FormData(e.target).entries());
       payload.updatedAt = serverTimestamp();
 
       try {
-        if (state.editingId) {
-          await updateDoc(doc(db, state.tab, state.editingId), payload);
+        if (state.tab === "timetables") {
+          if (payload.endTime <= payload.startTime) { errEl.textContent = t("timeInvalid"); return; }
+          const teacher = state.teachers.find((x) => x.id === payload.teacherId);
+          payload.teacherName = teacher?.name || teacher?.code || "";
+          if (state.editingId) await updateDoc(doc(db, "timetables", state.editingId), payload);
+          else { payload.createdAt = serverTimestamp(); await addDoc(collection(db, "timetables"), payload); }
         } else {
-          payload.activePassword = payload.initialPassword;
-          payload.mustChangePassword = true;
-          payload.createdAt = serverTimestamp();
-          await addDoc(collection(db, state.tab), payload);
+          if (state.tab === "students" && payload.dob && !/^\d{8}$/.test(payload.dob.trim())) {
+            errEl.textContent = t("dobInvalid"); return;
+          }
+          payload.loginUsername = (payload.loginUsername || payload.email || payload.code || "").trim();
+          payload.initialPassword = (payload.initialPassword || "123456").trim();
+          if (state.editingId) await updateDoc(doc(db, state.tab, state.editingId), payload);
+          else {
+            payload.activePassword = payload.initialPassword;
+            payload.mustChangePassword = true;
+            payload.createdAt = serverTimestamp();
+            await addDoc(collection(db, state.tab), payload);
+          }
         }
         closeFormModal();
         showToast(t("savedOk"));
@@ -1432,24 +1276,22 @@
     });
 
     document.getElementById("resetToInitialBtn").addEventListener("click", () => {
-      const initVal = document.getElementById("credInitialPass").value.trim();
-      document.getElementById("credActivePass").value = initVal;
+      document.getElementById("credActivePass").value = document.getElementById("credInitialPass").value.trim();
       document.getElementById("credMustChange").checked = true;
     });
 
     document.getElementById("credForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!state.credTarget) return;
-      const payload = {
-        loginUsername: document.getElementById("credUsername").value.trim(),
-        initialPassword: document.getElementById("credInitialPass").value.trim(),
-        activePassword: document.getElementById("credActivePass").value.trim(),
-        mustChangePassword: document.getElementById("credMustChange").checked,
-        passwordUpdatedAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      };
       try {
-        await updateDoc(doc(db, state.tab, state.credTarget.id), payload);
+        await updateDoc(doc(db, state.tab, state.credTarget.id), {
+          loginUsername: document.getElementById("credUsername").value.trim(),
+          initialPassword: document.getElementById("credInitialPass").value.trim(),
+          activePassword: document.getElementById("credActivePass").value.trim(),
+          mustChangePassword: document.getElementById("credMustChange").checked,
+          passwordUpdatedAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
         closeCredModal();
         showToast(t("savedOk"));
       } catch {
@@ -1470,19 +1312,16 @@
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       const rows = getFilteredRows();
-      const headers = state.tab === "students"
-        ? ["id", "code", "name", "school", "level", "guardian", "phone", "email", "loginUsername", "mustChangePassword", "status", "notes"]
-        : ["id", "code", "name", "subjects", "email", "phone", "loginUsername", "mustChangePassword", "status", "notes"];
-      const csv = [
-        headers.join(","),
-        ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
-      ].join("\n");
+      const headers = state.tab === "timetables"
+        ? ["id", "dayOfWeek", "startTime", "endTime", "subject", "room", "teacherId", "teacherName", "level"]
+        : state.tab === "students"
+          ? ["id", "code", "name", "dob", "gender", "school", "level", "guardian", "phone", "email", "loginUsername", "mustChangePassword", "status"]
+          : ["id", "code", "name", "subjects", "email", "phone", "loginUsername", "mustChangePassword", "status"];
+      const csv = [headers.join(","), ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
       const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `${state.tab}-export.csv`;
-      a.click();
+      a.href = url; a.download = `${state.tab}-export.csv`; a.click();
       URL.revokeObjectURL(url);
     });
 
@@ -1494,9 +1333,7 @@
     document.getElementById("cancelDeleteBtn").addEventListener("click", closeDeleteModal);
 
     applyLanguage(state.lang);
-    if (sessionStorage.getItem(AUTH_KEY) === "1") {
-      enterApp();
-    }
+    if (sessionStorage.getItem(AUTH_KEY) === "1") enterApp();
   </script>
 </body>
 </html>
